@@ -9,9 +9,11 @@ import embedForError from "../utility/embedForError.js";
 import { CCMDMODAL_ID } from "./definitions/ccmdmodalDefinition.js";
 import { CSDMODAL_ID } from "./definitions/csdmodalDefinition.js";
 import { CTWDMODAL_ID } from "./definitions/ctwdmodalDefinition.js";
+import { PLACEBETMODAL_ID } from "./definitions/placebetmodalDefinition.js";
 import ccmdmodalHandler from "./handlers/ccmdmodalHandler.js";
 import csdmodalHandler from "./handlers/csdmodalHandler.js";
 import ctwdmodalHandler from "./handlers/ctwdmodalHandler.js";
+import placebetmodalHandler from "./handlers/placebetmodalHandler.js";
 
 /**
  * Handle a Discord modal submit interaction.
@@ -33,6 +35,11 @@ export default async function handleModal(
 				break;
 			case CTWDMODAL_ID:
 				body ??= await ctwdmodalHandler(data.data);
+				break;
+			case PLACEBETMODAL_ID:
+				// eslint-disable-next-line no-console
+				console.info(JSON.stringify(data));
+				body ??= await placebetmodalHandler(data.data);
 				break;
 			default:
 				throw new Error("Invalid modal ID.");

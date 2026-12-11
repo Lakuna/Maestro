@@ -11,7 +11,7 @@ import {
 	PLACEBETMODAL_COINS_ID,
 	PLACEBETMODAL_ID,
 	PLACEBETMODAL_VALUE_ID
-} from "../../modals/definitions/gambamodalDefinition.js";
+} from "../../modals/definitions/placebetmodalDefinition.js";
 
 /**
  * Handle the gambling instance `placebet` button message component.

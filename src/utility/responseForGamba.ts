@@ -16,7 +16,7 @@ import ButtonStyle from "../discord/components/ButtonStyle.js";
 import ComponentType from "../discord/components/ComponentType.js";
 import EmbedType from "../discord/resources/message/EmbedType.js";
 
-const TAKEOUT_RATE = 0;
+const TAKEOUT_RATE = 0; // Usually somewhere around 15% or 20%.
 const MIN_ODDS = new BigNumber(1, 9);
 
 /**
