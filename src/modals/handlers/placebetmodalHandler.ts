@@ -3,6 +3,7 @@ import type { infer as infer_ } from "zod";
 import { eq } from "drizzle-orm";
 
 import type modalSubmitData from "../../discord/interactions/receivingAndResponding/modalSubmitData.js";
+import type message from "../../discord/resources/message/message.js";
 import type editWebhookMessageBody from "../../discord/resources/webhook/editWebhookMessageBody.js";
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
@@ -17,8 +18,28 @@ import {
 } from "../definitions/placebetmodalDefinition.js";
 
 export default async function placebetmodalHandler(
-	commandData: DeepReadonly<infer_<typeof modalSubmitData>>
+	commandData: DeepReadonly<infer_<typeof modalSubmitData>>,
+	commandMessage?: DeepReadonly<infer_<typeof message>>
 ): Promise<infer_<typeof editWebhookMessageBody>> {
+	if (!commandMessage) {
+		throw new Error("No message.");
+	}
+
+	const [embed] = commandMessage.embeds;
+	if (!embed) {
+		throw new Error("No embed.");
+	}
+
+	if (!embed.title) {
+		throw new Error("No embed title.");
+	}
+
+	const matches = /(?<gambaId>-?\d+)/u.exec(embed.title);
+	const gambaId = parseInt(matches?.groups?.["gambaId"] ?? "", 10) - 1;
+	if (isNaN(gambaId)) {
+		throw new Error("Invalid gambling instance ID in embed title.");
+	}
+
 	const valueComponent = findComponent(
 		commandData.components,
 		PLACEBETMODAL_VALUE_ID
@@ -38,8 +59,6 @@ export default async function placebetmodalHandler(
 			`Unexpected type \`${coinsComponent?.type?.toString() ?? "undefined"}\` for \`${PLACEBETMODAL_COINS_ID}\` component.`
 		);
 	}
-
-	const gambaId = 6;
 
 	const [gamba] = await db
 		.select()

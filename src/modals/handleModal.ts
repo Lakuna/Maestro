@@ -37,9 +37,7 @@ export default async function handleModal(
 				body ??= await ctwdmodalHandler(data.data);
 				break;
 			case PLACEBETMODAL_ID:
-				// eslint-disable-next-line no-console
-				console.info(JSON.stringify(data));
-				body ??= await placebetmodalHandler(data.data);
+				body ??= await placebetmodalHandler(data.data, data.message);
 				break;
 			default:
 				throw new Error("Invalid modal ID.");
