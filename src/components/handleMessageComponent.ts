@@ -10,7 +10,8 @@ import Component from "./definitions/Component.js";
 import gambaPlaceBetHandler from "./handlers/gambaPlaceBetHandler.js";
 import leaderboardPreviousNextHandler from "./handlers/leaderboardPreviousNextHandler.js";
 
-const isComponent = (id: string): id is Component => id in Component;
+const isComponent = (id: string): id is Component =>
+	Object.values<string>(Component).includes(id);
 
 /**
  * Handle a Discord message component interaction.
