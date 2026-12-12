@@ -1,14 +1,19 @@
 import type { Context } from "hono";
 import type { infer as infer_ } from "zod";
 
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 import type { modalSubmitInteraction } from "../../discord/interactions/receivingAndResponding/interaction.js";
 import type interactionResponse from "../../discord/interactions/receivingAndResponding/interactionResponse.js";
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
 import db from "../../db/db.js";
-import { gambaTable, optionTable } from "../../db/schema.js";
+import {
+	betTable,
+	gambaTable,
+	optionTable,
+	usersTable
+} from "../../db/schema.js";
 import ComponentType from "../../discord/components/ComponentType.js";
 import editOriginalInteractionResponse from "../../discord/interactions/receivingAndResponding/editOriginalInteractionResponse.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
@@ -22,6 +27,11 @@ const placeBetModalHandlerDeferred = async (
 	data: DeepReadonly<infer_<typeof modalSubmitInteraction>>
 ): Promise<void> => {
 	try {
+		const commandUser = data.member?.user ?? data.user;
+		if (!commandUser?.id) {
+			throw new Error("Missing user ID.");
+		}
+
 		if (!data.message?.id) {
 			throw new Error("No message.");
 		}
@@ -36,7 +46,7 @@ const placeBetModalHandlerDeferred = async (
 		}
 
 		const matches = /(?<gambaId>-?\d+)/u.exec(embed.title);
-		const gambaId = parseInt(matches?.groups?.["gambaId"] ?? "", 10) - 1;
+		const gambaId = parseInt(matches?.groups?.["gambaId"] ?? "", 10);
 		if (isNaN(gambaId)) {
 			throw new Error("Invalid gambling instance ID in embed title.");
 		}
@@ -61,6 +71,69 @@ const placeBetModalHandlerDeferred = async (
 			);
 		}
 
+		const coins = parseInt(coinsComponent.value, 10);
+		if (isNaN(coins)) {
+			throw new Error(
+				`Invalid coin count \`${coinsComponent.value}\` (must be a number).`
+			);
+		}
+
+		if (coins < 100) {
+			throw new Error(
+				`Invalid coin count \`${coins.toString()}\` (must be at least 100).`
+			);
+		}
+
+		const [user] = await db
+			.select()
+			.from(usersTable)
+			.where(eq(usersTable.id, commandUser.id))
+			.limit(1);
+		if ((user?.coins ?? 0) < coins) {
+			throw new Error(
+				`Not enough coins (attempted to gamble ${coins.toString()}, had ${(user?.coins ?? 0).toString()}).`
+			);
+		}
+
+		const bets = await db
+			.select()
+			.from(betTable)
+			.where(eq(betTable.gambaId, gambaId));
+
+		// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
+		const existingBet = bets.find((bet) => bet.userId === commandUser.id);
+		if (existingBet && existingBet.optionValue !== valueComponent.value) {
+			throw new Error(
+				`You already have an existing bet for \`${existingBet.optionValue}\`.`
+			);
+		}
+
+		await db
+			.update(usersTable)
+			.set({ coins: sql`${usersTable.coins} - ${coins}` })
+			.where(eq(usersTable.id, commandUser.id));
+
+		const newBet = {
+			coins,
+			gambaId,
+			optionValue: valueComponent.value ?? "",
+			userId: commandUser.id
+		};
+		await db
+			.insert(betTable)
+			.values(newBet)
+			.onConflictDoUpdate({
+				set: { coins: sql`${betTable.coins} + ${coins}` },
+				target: [betTable.gambaId, betTable.userId]
+			});
+
+		// Update the local copy of the bets to avoid a redundant database query.
+		if (existingBet) {
+			existingBet.coins += coins;
+		} else {
+			bets.push(newBet);
+		}
+
 		const [gamba] = await db
 			.select()
 			.from(gambaTable)
@@ -77,7 +150,7 @@ const placeBetModalHandlerDeferred = async (
 		await editOriginalInteractionResponse(
 			data.application_id,
 			data.token,
-			responseForGamba(gamba, options, []).data
+			responseForGamba(gamba, options, bets).data
 		);
 	} catch (e) {
 		await editOriginalInteractionResponse(
@@ -93,9 +166,6 @@ export default function placeBetModalHandler(
 	context: Context,
 	data: DeepReadonly<infer_<typeof modalSubmitInteraction>>
 ): infer_<typeof interactionResponse> {
-	// eslint-disable-next-line no-console
-	console.info(JSON.stringify(data));
-
 	waitUntil(context, placeBetModalHandlerDeferred(data));
 
 	return { type: InteractionCallbackType.DEFERRED_UPDATE_MESSAGE };
