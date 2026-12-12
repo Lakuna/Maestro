@@ -98,5 +98,5 @@ export default function placeBetModalHandler(
 
 	waitUntil(context, placeBetModalHandlerDeferred(data));
 
-	return { type: InteractionCallbackType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE };
+	return { type: InteractionCallbackType.DEFERRED_UPDATE_MESSAGE };
 }
