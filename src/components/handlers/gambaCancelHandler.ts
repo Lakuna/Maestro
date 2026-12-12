@@ -9,9 +9,9 @@ import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
 import db from "../../db/db.js";
 import {
-	betTable,
-	gambaTable,
-	optionTable,
+	betsTable,
+	gambasTable,
+	optionsTable,
 	usersTable
 } from "../../db/schema.js";
 import createFollowupMessage from "../../discord/interactions/receivingAndResponding/createFollowupMessage.js";
@@ -41,15 +41,15 @@ const gambaCancelHandlerDeferred = async (
 		}
 
 		const matches = /(?<gambaId>-?\d+)/u.exec(embed.title);
-		const gambaId = parseInt(matches?.groups?.["gambaId"] ?? "", 10) - 1;
+		const gambaId = parseInt(matches?.groups?.["gambaId"] ?? "", 10);
 		if (isNaN(gambaId)) {
 			throw new Error("Invalid gambling instance ID in embed title.");
 		}
 
 		const options = await db
 			.select()
-			.from(optionTable)
-			.where(eq(optionTable.gambaId, gambaId));
+			.from(optionsTable)
+			.where(eq(optionsTable.gambaId, gambaId));
 		const [option] = options;
 		if (!option) {
 			throw new Error("No option found.");
@@ -57,18 +57,18 @@ const gambaCancelHandlerDeferred = async (
 
 		// Set the "winner" of the gambling instance so that it can't be interacted with anymore.
 		const [gamba] = await db
-			.update(gambaTable)
+			.update(gambasTable)
 			.set({ winningOptionValue: option.value })
-			.where(eq(gambaTable.id, gambaId))
+			.where(eq(gambasTable.id, gambaId))
 			.returning();
 		if (!gamba) {
-			throw new Error(`Failed to update gamba #${gambaId.toString()}`);
+			throw new Error(`Failed to update gamba #${gambaId.toString()}.`);
 		}
 
 		const bets = await db
 			.select()
-			.from(betTable)
-			.where(eq(betTable.gambaId, gambaId));
+			.from(betsTable)
+			.where(eq(betsTable.gambaId, gambaId));
 		for (const bet of bets) {
 			// eslint-disable-next-line no-await-in-loop
 			await db

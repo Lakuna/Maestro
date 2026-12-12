@@ -76,7 +76,7 @@ const deckCheckHandlerDeferred = async (
 				break;
 			default:
 				throw new Error(
-					`Unhandled subcommand ${subcommandOption.name ?? "undefined"}`
+					`Unhandled subcommand \`${subcommandOption.name ?? "undefined"}\`.`
 				);
 		}
 
@@ -186,7 +186,7 @@ export default function deckCheckHandler(
 				};
 			default:
 				throw new Error(
-					`Unhandled subcommand ${subcommandOption.name ?? "undefined"}`
+					`Unhandled subcommand \`${subcommandOption.name ?? "undefined"}\`.`
 				);
 		}
 	}

@@ -6,7 +6,7 @@ import type interactionResponse from "../../discord/interactions/receivingAndRes
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
 import db from "../../db/db.js";
-import { gambaTable, optionTable } from "../../db/schema.js";
+import { gambasTable, optionsTable } from "../../db/schema.js";
 import ApplicationCommandOptionType from "../../discord/interactions/applicationCommands/ApplicationCommandOptionType.js";
 import editOriginalInteractionResponse from "../../discord/interactions/receivingAndResponding/editOriginalInteractionResponse.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
@@ -36,13 +36,13 @@ const gambaHandlerDeferred = async (
 			);
 		}
 
-		const [gamba] = await db.insert(gambaTable).values({}).returning();
+		const [gamba] = await db.insert(gambasTable).values({}).returning();
 		if (!gamba) {
 			throw new Error("Failed to create gambling instance.");
 		}
 
 		const options = values.map((value) => ({ gambaId: gamba.id, value }));
-		await db.insert(optionTable).values(options);
+		await db.insert(optionsTable).values(options);
 
 		await editOriginalInteractionResponse(
 			data.application_id,

@@ -21,7 +21,7 @@ export const usersTable = pgTable("users", {
  * The table of gambling instances.
  * @internal
  */
-export const gambaTable = pgTable(
+export const gambasTable = pgTable(
 	"gambas",
 	{
 		id: integer().generatedAlwaysAsIdentity().primaryKey(),
@@ -34,7 +34,7 @@ export const gambaTable = pgTable(
 		foreignKey({
 			columns: [self.id, self.winningOptionValue],
 			// eslint-disable-next-line @typescript-eslint/no-use-before-define
-			foreignColumns: [optionTable.gambaId, optionTable.value]
+			foreignColumns: [optionsTable.gambaId, optionsTable.value]
 		})
 	]
 );
@@ -43,11 +43,11 @@ export const gambaTable = pgTable(
  * The table of gambling instance options.
  * @internal
  */
-export const optionTable = pgTable(
+export const optionsTable = pgTable(
 	"options",
 	{
 		gambaId: integer()
-			.references(() => gambaTable.id)
+			.references(() => gambasTable.id)
 			.notNull(),
 		value: varchar({ length: 100 }).notNull()
 	},
@@ -59,12 +59,12 @@ export const optionTable = pgTable(
  * The table of bets on gambling instance options.
  * @internal
  */
-export const betTable = pgTable(
+export const betsTable = pgTable(
 	"bets",
 	{
 		coins: integer().notNull(),
 		gambaId: integer()
-			.references(() => gambaTable.id)
+			.references(() => gambasTable.id)
 			.notNull(),
 		optionValue: varchar({ length: 100 }).notNull(),
 		userId: varchar({ length: 19 })
@@ -76,7 +76,7 @@ export const betTable = pgTable(
 		primaryKey({ columns: [self.gambaId, self.userId] }),
 		foreignKey({
 			columns: [self.gambaId, self.optionValue],
-			foreignColumns: [optionTable.gambaId, optionTable.value]
+			foreignColumns: [optionsTable.gambaId, optionsTable.value]
 		})
 	]
 );

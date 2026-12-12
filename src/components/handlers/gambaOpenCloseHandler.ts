@@ -8,7 +8,7 @@ import type interactionResponse from "../../discord/interactions/receivingAndRes
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
 import db from "../../db/db.js";
-import { betTable, gambaTable, optionTable } from "../../db/schema.js";
+import { betsTable, gambasTable, optionsTable } from "../../db/schema.js";
 import createFollowupMessage from "../../discord/interactions/receivingAndResponding/createFollowupMessage.js";
 import editOriginalInteractionResponse from "../../discord/interactions/receivingAndResponding/editOriginalInteractionResponse.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
@@ -42,27 +42,27 @@ const gambaOpenCloseHandlerDeferred = async (
 		}
 
 		await db
-			.update(gambaTable)
+			.update(gambasTable)
 			.set({ isClosed })
-			.where(eq(gambaTable.id, gambaId));
+			.where(eq(gambasTable.id, gambaId));
 
 		const [gamba] = await db
 			.select()
-			.from(gambaTable)
-			.where(eq(gambaTable.id, gambaId));
+			.from(gambasTable)
+			.where(eq(gambasTable.id, gambaId));
 		if (!gamba) {
-			throw new Error(`Failed to fetch gamba #${gambaId.toString()}`);
+			throw new Error(`Failed to fetch gamba #${gambaId.toString()}.`);
 		}
 
 		const bets = await db
 			.select()
-			.from(betTable)
-			.where(eq(betTable.gambaId, gambaId));
+			.from(betsTable)
+			.where(eq(betsTable.gambaId, gambaId));
 
 		const options = await db
 			.select()
-			.from(optionTable)
-			.where(eq(optionTable.gambaId, gambaId));
+			.from(optionsTable)
+			.where(eq(optionsTable.gambaId, gambaId));
 
 		await editOriginalInteractionResponse(
 			data.application_id,

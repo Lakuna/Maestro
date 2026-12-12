@@ -9,9 +9,9 @@ import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
 import db from "../../db/db.js";
 import {
-	betTable,
-	gambaTable,
-	optionTable,
+	betsTable,
+	gambasTable,
+	optionsTable,
 	usersTable
 } from "../../db/schema.js";
 import ComponentType from "../../discord/components/ComponentType.js";
@@ -100,8 +100,8 @@ const placeBetModalHandlerDeferred = async (
 
 		const bets = await db
 			.select()
-			.from(betTable)
-			.where(eq(betTable.gambaId, gambaId));
+			.from(betsTable)
+			.where(eq(betsTable.gambaId, gambaId));
 
 		// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
 		const existingBet = bets.find((bet) => bet.userId === commandUser.id);
@@ -113,10 +113,10 @@ const placeBetModalHandlerDeferred = async (
 
 		const [gamba] = await db
 			.select()
-			.from(gambaTable)
-			.where(eq(gambaTable.id, gambaId));
+			.from(gambasTable)
+			.where(eq(gambasTable.id, gambaId));
 		if (!gamba) {
-			throw new Error(`Failed to fetch gamba #${gambaId.toString()}`);
+			throw new Error(`Failed to fetch gamba #${gambaId.toString()}.`);
 		}
 
 		if (gamba.winningOptionValue) {
@@ -139,11 +139,11 @@ const placeBetModalHandlerDeferred = async (
 			userId: commandUser.id
 		};
 		await db
-			.insert(betTable)
+			.insert(betsTable)
 			.values(newBet)
 			.onConflictDoUpdate({
-				set: { coins: sql`${betTable.coins} + ${coins}` },
-				target: [betTable.gambaId, betTable.userId]
+				set: { coins: sql`${betsTable.coins} + ${coins}` },
+				target: [betsTable.gambaId, betsTable.userId]
 			});
 
 		// Update the local copy of the bets to avoid a redundant database query.
@@ -155,8 +155,8 @@ const placeBetModalHandlerDeferred = async (
 
 		const options = await db
 			.select()
-			.from(optionTable)
-			.where(eq(optionTable.gambaId, gambaId));
+			.from(optionsTable)
+			.where(eq(optionsTable.gambaId, gambaId));
 
 		await editOriginalInteractionResponse(
 			data.application_id,

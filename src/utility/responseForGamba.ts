@@ -2,7 +2,7 @@ import type { infer as infer_ } from "zod";
 
 import { BigNumber } from "@lakuna/umath";
 
-import type { betTable, gambaTable, optionTable } from "../db/schema.js";
+import type { betsTable, gambasTable, optionsTable } from "../db/schema.js";
 import type { channelMessageWithSourceResponse } from "../discord/interactions/receivingAndResponding/interactionResponse.js";
 
 import Component from "../components/definitions/Component.js";
@@ -23,9 +23,9 @@ const MIN_ODDS = new BigNumber(1, 9);
  * @internal
  */
 export default function responseForGamba(
-	gamba: Readonly<typeof gambaTable.$inferSelect>,
-	options: readonly Readonly<typeof optionTable.$inferSelect>[],
-	bets: readonly Readonly<typeof betTable.$inferSelect>[]
+	gamba: Readonly<typeof gambasTable.$inferSelect>,
+	options: readonly Readonly<typeof optionsTable.$inferSelect>[],
+	bets: readonly Readonly<typeof betsTable.$inferSelect>[]
 ): infer_<typeof channelMessageWithSourceResponse> & { data: object } {
 	const gambaPool = bets
 		.filter((bet) => bet.gambaId === gamba.id)

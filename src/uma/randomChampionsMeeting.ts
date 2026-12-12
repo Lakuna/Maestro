@@ -109,14 +109,16 @@ export default function randomChampionsMeeting(
 	// The weather is determined based on the season.
 	const weatherWeights = seasonWeatherWeights.get(season);
 	if (!weatherWeights) {
-		throw new Error(`No weather weights found for season ${season}`);
+		throw new Error(`No weather weights found for season \`${season}\`.`);
 	}
 	const weather = weightedRandom(rng, weatherWeights);
 
 	// The ground condition is determined based on the weather.
 	const conditionWeights = weatherConditionWeights.get(weather);
 	if (!conditionWeights) {
-		throw new Error(`No ground condition weights found for weather ${weather}`);
+		throw new Error(
+			`No ground condition weights found for weather \`${weather}\`.`
+		);
 	}
 	const condition = weightedRandom(rng, conditionWeights);
 

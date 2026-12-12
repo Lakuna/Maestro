@@ -9,9 +9,9 @@ import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
 import db from "../../db/db.js";
 import {
-	betTable,
-	gambaTable,
-	optionTable,
+	betsTable,
+	gambasTable,
+	optionsTable,
 	usersTable
 } from "../../db/schema.js";
 import ComponentType from "../../discord/components/ComponentType.js";
@@ -63,15 +63,15 @@ const callBetModalHandlerDeferred = async (
 
 		const bets = await db
 			.select()
-			.from(betTable)
-			.where(eq(betTable.gambaId, gambaId));
+			.from(betsTable)
+			.where(eq(betsTable.gambaId, gambaId));
 
 		const [gamba] = await db
 			.select()
-			.from(gambaTable)
-			.where(eq(gambaTable.id, gambaId));
+			.from(gambasTable)
+			.where(eq(gambasTable.id, gambaId));
 		if (!gamba) {
-			throw new Error(`Failed to fetch gamba #${gambaId.toString()}`);
+			throw new Error(`Failed to fetch gamba #${gambaId.toString()}.`);
 		}
 
 		if (gamba.winningOptionValue) {
@@ -83,9 +83,9 @@ const callBetModalHandlerDeferred = async (
 		}
 
 		await db
-			.update(gambaTable)
+			.update(gambasTable)
 			.set({ winningOptionValue: valueComponent.value })
-			.where(eq(gambaTable.id, gambaId));
+			.where(eq(gambasTable.id, gambaId));
 
 		// Update the local copy of the gambling instance to avoid a redundant database query.
 		gamba.winningOptionValue = valueComponent.value;
@@ -112,8 +112,8 @@ const callBetModalHandlerDeferred = async (
 
 		const options = await db
 			.select()
-			.from(optionTable)
-			.where(eq(optionTable.gambaId, gambaId));
+			.from(optionsTable)
+			.where(eq(optionsTable.gambaId, gambaId));
 
 		await editOriginalInteractionResponse(
 			data.application_id,

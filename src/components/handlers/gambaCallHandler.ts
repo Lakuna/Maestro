@@ -39,7 +39,7 @@ export default function gambaCallHandler(
 	}
 
 	const matches = /(?<gambaId>-?\d+)/u.exec(embed.title);
-	const gambaId = parseInt(matches?.groups?.["gambaId"] ?? "", 10) - 1;
+	const gambaId = parseInt(matches?.groups?.["gambaId"] ?? "", 10);
 	if (isNaN(gambaId)) {
 		throw new Error("Invalid gambling instance ID in embed title.");
 	}
