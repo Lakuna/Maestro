@@ -35,7 +35,7 @@ const placeBetModalHandlerDeferred = async (
 			throw new Error("Missing user ID.");
 		}
 
-		if (!data.message?.id) {
+		if (!data.message) {
 			throw new Error("No message.");
 		}
 

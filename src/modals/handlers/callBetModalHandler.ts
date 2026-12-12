@@ -32,7 +32,7 @@ const callBetModalHandlerDeferred = async (
 	data: DeepReadonly<infer_<typeof modalSubmitInteraction>>
 ): Promise<void> => {
 	try {
-		if (!data.message?.id) {
+		if (!data.message) {
 			throw new Error("No message.");
 		}
 

@@ -22,7 +22,7 @@ const gambaOpenCloseHandlerDeferred = async (
 	isClosed: boolean
 ): Promise<void> => {
 	try {
-		if (!data.message?.id) {
+		if (!data.message) {
 			throw new Error("No message.");
 		}
 

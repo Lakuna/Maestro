@@ -17,7 +17,7 @@ const leaderboardPreviousNextHandlerDeferred = async (
 	offset: number
 ): Promise<void> => {
 	try {
-		if (!data.message?.id) {
+		if (!data.message) {
 			throw new Error("No message.");
 		}
 

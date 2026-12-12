@@ -83,7 +83,7 @@ export default function responseForGamba(
 						gamba.winningOptionValue ? `${gamba.winningOptionValue} won.`
 						: gamba.isClosed ? `Waiting for result.`
 						: `Open for betting.`
-					} ${netPool.toFixed(2)} coin pool.`,
+					} ${netPool.toString()} coin pool.`,
 					fields: options.map((option) => {
 						const optionPool = bets
 							.filter(
