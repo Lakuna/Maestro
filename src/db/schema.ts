@@ -25,7 +25,6 @@ export const gambaTable = pgTable(
 	"gambas",
 	{
 		id: integer().generatedAlwaysAsIdentity().primaryKey(),
-		isCalled: boolean().default(false).notNull(),
 		isClosed: boolean().default(false).notNull(),
 		winningOptionValue: varchar({ length: 100 })
 	},

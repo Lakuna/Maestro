@@ -54,21 +54,21 @@ export default function responseForGamba(
 						},
 						{
 							custom_id: Component.GAMBA_OPEN,
-							disabled: !gamba.isClosed || gamba.isCalled,
+							disabled: !gamba.isClosed || gamba.winningOptionValue !== null,
 							label: "Open",
 							style: ButtonStyle.SECONDARY,
 							type: ComponentType.BUTTON
 						},
 						{
 							custom_id: Component.GAMBA_CALL,
-							disabled: !gamba.isClosed || gamba.isCalled,
+							disabled: !gamba.isClosed || gamba.winningOptionValue !== null,
 							label: "Call",
 							style: ButtonStyle.SECONDARY,
 							type: ComponentType.BUTTON
 						},
 						{
 							custom_id: Component.GAMBA_CANCEL,
-							disabled: !gamba.isClosed || gamba.isCalled,
+							disabled: !gamba.isClosed || gamba.winningOptionValue !== null,
 							label: "Cancel",
 							style: ButtonStyle.DANGER,
 							type: ComponentType.BUTTON
@@ -80,7 +80,7 @@ export default function responseForGamba(
 			embeds: [
 				{
 					description:
-						gamba.isCalled ? `${gamba.winningOptionValue ?? "`null`"} won.`
+						gamba.winningOptionValue ? `${gamba.winningOptionValue} won.`
 						: gamba.isClosed ? "Waiting for result."
 						: "Open for betting.",
 					fields: options.map((option) => {

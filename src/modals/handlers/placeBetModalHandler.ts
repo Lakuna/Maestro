@@ -109,6 +109,22 @@ const placeBetModalHandlerDeferred = async (
 			);
 		}
 
+		const [gamba] = await db
+			.select()
+			.from(gambaTable)
+			.where(eq(gambaTable.id, gambaId));
+		if (!gamba) {
+			throw new Error(`Failed to fetch gamba #${gambaId.toString()}`);
+		}
+
+		if (gamba.winningOptionValue) {
+			throw new Error(`Gamba #${gambaId.toString()} has already been called.`);
+		}
+
+		if (gamba.isClosed) {
+			throw new Error(`Gamba #${gambaId.toString()} is closed.`);
+		}
+
 		await db
 			.update(usersTable)
 			.set({ coins: sql`${usersTable.coins} - ${coins}` })
@@ -133,14 +149,6 @@ const placeBetModalHandlerDeferred = async (
 			existingBet.coins += coins;
 		} else {
 			bets.push(newBet);
-		}
-
-		const [gamba] = await db
-			.select()
-			.from(gambaTable)
-			.where(eq(gambaTable.id, gambaId));
-		if (!gamba) {
-			throw new Error(`Failed to fetch gamba #${gambaId.toString()}`);
 		}
 
 		const options = await db

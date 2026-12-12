@@ -6,8 +6,8 @@ import type interactionResponse from "../../discord/interactions/receivingAndRes
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
 import createFollowupMessage from "../../discord/interactions/receivingAndResponding/createFollowupMessage.js";
+import editOriginalInteractionResponse from "../../discord/interactions/receivingAndResponding/editOriginalInteractionResponse.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
-import editWebhookMessage from "../../discord/resources/webhook/editWebhookMessage.js";
 import responseForError from "../../utility/responseForError.js";
 import responseForLeaderboard from "../../utility/responseForLeaderboard.js";
 import waitUntil from "../../utility/waitUntil.js";
@@ -36,10 +36,9 @@ const leaderboardPreviousNextHandlerDeferred = async (
 			throw new Error("Invalid page in embed title.");
 		}
 
-		await editWebhookMessage(
+		await editOriginalInteractionResponse(
 			data.application_id,
 			data.token,
-			data.message.id,
 			(await responseForLeaderboard(page + offset)).data
 		);
 	} catch (e) {
