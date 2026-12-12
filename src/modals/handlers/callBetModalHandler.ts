@@ -53,11 +53,11 @@ const callBetModalHandlerDeferred = async (
 
 		const valueComponent = findComponent(
 			data.data.components,
-			ModalComponent.PLACE_BET_VALUE
+			ModalComponent.CALL_BET_VALUE
 		);
 		if (valueComponent?.type !== ComponentType.RADIO_GROUP) {
 			throw new Error(
-				`Unexpected type \`${valueComponent?.type?.toString() ?? "undefined"}\` for \`${ModalComponent.PLACE_BET_VALUE}\` component.`
+				`Unexpected type \`${valueComponent?.type?.toString() ?? "undefined"}\` for \`${ModalComponent.CALL_BET_VALUE}\` component.`
 			);
 		}
 
