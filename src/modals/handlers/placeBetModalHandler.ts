@@ -93,6 +93,9 @@ export default function placeBetModalHandler(
 	context: Context,
 	data: DeepReadonly<infer_<typeof modalSubmitInteraction>>
 ): infer_<typeof interactionResponse> {
+	// eslint-disable-next-line no-console
+	console.info(JSON.stringify(data));
+
 	waitUntil(context, placeBetModalHandlerDeferred(data));
 
 	return { type: InteractionCallbackType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE };
