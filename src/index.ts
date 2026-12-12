@@ -6,15 +6,12 @@ import nacl from "tweetnacl";
 import type interactionResponse from "./discord/interactions/receivingAndResponding/interactionResponse.js";
 
 import handleApplicationCommand from "./commands/handleApplicationCommand.js";
-import preHandleApplicationCommand from "./commands/preHandleApplicationCommand.js";
-import handleComponent from "./components/handleComponent.js";
-import preHandleComponent from "./components/preHandleComponent.js";
+import handleMessageComponent from "./components/handleMessageComponent.js";
 import interaction from "./discord/interactions/receivingAndResponding/interaction.js";
 import InteractionCallbackType from "./discord/interactions/receivingAndResponding/InteractionCallbackType.js";
 import InteractionType from "./discord/interactions/receivingAndResponding/InteractionType.js";
-import handleModal from "./modals/handleModal.js";
+import handleModalSubmit from "./modals/handleModalSubmit.js";
 import responseForError from "./utility/responseForError.js";
-import waitUntil from "./utility/waitUntil.js";
 
 const app: Hono = new Hono();
 
@@ -57,58 +54,23 @@ app.post("/api/interactions", async (c) => {
 	const { data } = result;
 	switch (data.type) {
 		case InteractionType.APPLICATION_COMMAND:
-			// Handle special cases.
 			try {
-				const pre = preHandleApplicationCommand(data);
-				if (pre) {
-					return c.json(pre, 200);
-				}
+				return c.json(handleApplicationCommand(c, data), 200);
 			} catch (e) {
 				return c.json(responseForError(e), 200);
 			}
-
-			// Set up the asynchronous work to be done.
-			waitUntil(c, handleApplicationCommand(data));
-
-			// Immediately return a deferred ("loading") message.
-			return c.json(
-				{
-					type: InteractionCallbackType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE
-				} satisfies infer_<typeof interactionResponse>,
-				200
-			);
 		case InteractionType.MESSAGE_COMPONENT:
-			// Handle special cases.
 			try {
-				const pre = preHandleComponent(data);
-				if (pre) {
-					return c.json(pre, 200);
-				}
+				return c.json(handleMessageComponent(c, data), 200);
 			} catch (e) {
 				return c.json(responseForError(e), 200);
 			}
-
-			// Set up the asynchronous work to be done.
-			waitUntil(c, handleComponent(data));
-
-			// Immediately return a deferred ("loading") message.
-			return c.json(
-				{
-					type: InteractionCallbackType.DEFERRED_UPDATE_MESSAGE
-				} satisfies infer_<typeof interactionResponse>,
-				200
-			);
 		case InteractionType.MODAL_SUBMIT:
-			// Set up the asynchronous work to be done.
-			waitUntil(c, handleModal(data));
-
-			// Immediately return a deferred ("loading") message.
-			return c.json(
-				{
-					type: InteractionCallbackType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE
-				} satisfies infer_<typeof interactionResponse>,
-				200
-			);
+			try {
+				return c.json(handleModalSubmit(c, data), 200);
+			} catch (e) {
+				return c.json(responseForError(e), 200);
+			}
 		case InteractionType.PING:
 			// https://docs.discord.com/developers/interactions/overview#acknowledging-ping-requests
 			return c.json({ type: InteractionCallbackType.PONG } satisfies infer_<

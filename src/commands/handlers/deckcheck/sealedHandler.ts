@@ -4,6 +4,7 @@ import type editWebhookMessageBody from "../../../discord/resources/webhook/edit
 import type simpleDeck from "../../../mtg/simpleDeck.js";
 import type { DeepReadonly } from "../../../utility/DeepReadonly.js";
 
+import MessageFlag from "../../../discord/resources/message/MessageFlag.js";
 import combineBoards from "../../../mtg/combineBoards.js";
 import parseTypeLine from "../../../mtg/parseTypeLine.js";
 import poolFromPacks from "../../../mtg/poolFromPacks.js";
@@ -131,6 +132,7 @@ export default function sealedHandler(
 				fields,
 				title: "Legal Deck"
 			}
-		]
+		],
+		flags: MessageFlag.EPHEMERAL
 	};
 }

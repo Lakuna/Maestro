@@ -1,6 +1,6 @@
 import type { infer as infer_ } from "zod";
 
-import type applicationCommandData from "../../discord/interactions/receivingAndResponding/applicationCommandData.js";
+import type { applicationCommandInteraction } from "../../discord/interactions/receivingAndResponding/interaction.js";
 import type interactionResponse from "../../discord/interactions/receivingAndResponding/interactionResponse.js";
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
@@ -16,14 +16,14 @@ import defaultSeed from "../../utility/defaultSeed.js";
 
 /**
  * Handle the `randcm` command.
- * @param commandData - The Discord application command data.
+ * @param data - The application command data.
  * @returns The Discord interaction response.
  * @internal
  */
-export default function randcmHandler(
-	commandData: DeepReadonly<infer_<typeof applicationCommandData>>
+export default function randomChampionsMeetingHandler(
+	data: DeepReadonly<infer_<typeof applicationCommandInteraction>>
 ): infer_<typeof interactionResponse> {
-	const seedOption = commandData.options?.find(
+	const seedOption = data.data.options?.find(
 		({ name, type }) =>
 			name === "seed" && type === ApplicationCommandOptionType.INTEGER
 	);

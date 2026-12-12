@@ -4,6 +4,7 @@ import type editWebhookMessageBody from "../../../discord/resources/webhook/edit
 import type simpleDeck from "../../../mtg/simpleDeck.js";
 import type { DeepReadonly } from "../../../utility/DeepReadonly.js";
 
+import MessageFlag from "../../../discord/resources/message/MessageFlag.js";
 import parseTypeLine from "../../../mtg/parseTypeLine.js";
 import getCatalogCreatureTypes from "../../../scryfall/getCatalogCreatureTypes.js";
 import makeMarkdownList from "../../../utility/makeMarkdownList.js";
@@ -73,6 +74,7 @@ export default async function tribalHandler(
 				description: `${nameString} is a legal Tribal Wars deck for the following tribes:\n${makeMarkdownList(legalSubtypes)}`,
 				title: "Legal Deck"
 			}
-		]
+		],
+		flags: MessageFlag.EPHEMERAL
 	};
 }

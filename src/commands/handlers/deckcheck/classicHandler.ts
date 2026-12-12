@@ -4,6 +4,7 @@ import type editWebhookMessageBody from "../../../discord/resources/webhook/edit
 import type simpleDeck from "../../../mtg/simpleDeck.js";
 import type { DeepReadonly } from "../../../utility/DeepReadonly.js";
 
+import MessageFlag from "../../../discord/resources/message/MessageFlag.js";
 import combineBoards from "../../../mtg/combineBoards.js";
 import parseTypeLine from "../../../mtg/parseTypeLine.js";
 import makeMarkdownList from "../../../utility/makeMarkdownList.js";
@@ -230,6 +231,7 @@ export default function classicHandler(
 				description: `${nameString} is a legal Classic Magic deck.${infos.length ? ` Note the following:\n${makeMarkdownList(infos)}` : ""}`,
 				title: "Legal Deck"
 			}
-		]
+		],
+		flags: MessageFlag.EPHEMERAL
 	};
 }

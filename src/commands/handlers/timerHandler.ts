@@ -1,6 +1,6 @@
 import type { infer as infer_ } from "zod";
 
-import type applicationCommandData from "../../discord/interactions/receivingAndResponding/applicationCommandData.js";
+import type { applicationCommandInteraction } from "../../discord/interactions/receivingAndResponding/interaction.js";
 import type interactionResponse from "../../discord/interactions/receivingAndResponding/interactionResponse.js";
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
@@ -10,14 +10,14 @@ import EmbedType from "../../discord/resources/message/EmbedType.js";
 
 /**
  * Handle the `timer` command.
- * @param commandData - The Discord application command data.
+ * @param data - The application command data.
  * @returns The Discord interaction response.
  * @internal
  */
 export default function timerHandler(
-	commandData: DeepReadonly<infer_<typeof applicationCommandData>>
+	data: DeepReadonly<infer_<typeof applicationCommandInteraction>>
 ): infer_<typeof interactionResponse> {
-	const timeOption = commandData.options?.find(
+	const timeOption = data.data.options?.find(
 		({ name, type }) =>
 			name === "time" && type === ApplicationCommandOptionType.STRING
 	);

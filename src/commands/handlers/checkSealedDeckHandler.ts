@@ -1,23 +1,19 @@
 import type { infer as infer_ } from "zod";
 
-import type applicationCommandData from "../../discord/interactions/receivingAndResponding/applicationCommandData.js";
+import type { applicationCommandInteraction } from "../../discord/interactions/receivingAndResponding/interaction.js";
 import type interactionResponse from "../../discord/interactions/receivingAndResponding/interactionResponse.js";
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
 import ComponentType from "../../discord/components/ComponentType.js";
 import TextInputStyle from "../../discord/components/TextInputStyle.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
-import {
-	CSDMODAL_DECKLIST_ID,
-	CSDMODAL_ID,
-	CSDMODAL_SEEDS_ID,
-	CSDMODAL_SET_ID
-} from "../../modals/definitions/csdmodalDefinition.js";
+import Modal from "../../modals/definitions/Modal.js";
+import ModalComponent from "../../modals/definitions/ModalComponent.js";
 import getMessageContent from "../../utility/getMessageContent.js";
 
 /**
  * Handle the `Check Sealed Deck` message command.
- * @param commandData - The Discord application command data.
+ * @param data - The application command data.
  * @param set - The set code to prefill the modal with.
  * @param seeds - The seeds to prefill the modal with.
  * @param decklist - The decklist to prefill the modal with.
@@ -25,7 +21,7 @@ import getMessageContent from "../../utility/getMessageContent.js";
  * @internal
  */
 export default function checkSealedDeckHandler(
-	commandData: DeepReadonly<infer_<typeof applicationCommandData>>,
+	data: DeepReadonly<infer_<typeof applicationCommandInteraction>>,
 	set?: string,
 	seeds?: string,
 	decklist?: string
@@ -36,7 +32,7 @@ export default function checkSealedDeckHandler(
 			components: [
 				{
 					component: {
-						custom_id: CSDMODAL_SET_ID,
+						custom_id: ModalComponent.CHECK_SEALED_DECK_SET,
 						max_length: 3,
 						min_length: 3,
 						style: TextInputStyle.SHORT,
@@ -49,7 +45,7 @@ export default function checkSealedDeckHandler(
 				},
 				{
 					component: {
-						custom_id: CSDMODAL_SEEDS_ID,
+						custom_id: ModalComponent.CHECK_SEALED_DECK_SEEDS,
 						style: TextInputStyle.SHORT,
 						type: ComponentType.TEXT_INPUT,
 						value: seeds
@@ -61,10 +57,10 @@ export default function checkSealedDeckHandler(
 				},
 				{
 					component: {
-						custom_id: CSDMODAL_DECKLIST_ID,
+						custom_id: ModalComponent.CHECK_SEALED_DECK_DECKLIST,
 						style: TextInputStyle.PARAGRAPH,
 						type: ComponentType.TEXT_INPUT,
-						value: decklist ?? getMessageContent(commandData)
+						value: decklist ?? getMessageContent(data.data)
 					},
 					description:
 						"The deck list in Moxfield, Arena, MTGO, or plain text format.",
@@ -72,7 +68,7 @@ export default function checkSealedDeckHandler(
 					type: ComponentType.LABEL
 				}
 			],
-			custom_id: CSDMODAL_ID,
+			custom_id: Modal.CHECK_SEALED_DECK,
 			title: "Check Sealed Deck"
 		},
 		type: InteractionCallbackType.MODAL

@@ -3,26 +3,20 @@ import type CreateGlobalApplicationCommandParams from "../../discord/interaction
 import ApplicationCommandOptionType from "../../discord/interactions/applicationCommands/ApplicationCommandOptionType.js";
 
 /**
- * The `addbal` command definition.
+ * The `randcm` command definition.
  * @internal
  */
-const addbalDefinition = {
-	description: "Add to a user's coin balances.",
-	name: "addbal",
+const randomChampionsMeetingDefinition = {
+	description: "Generate random champions meeting conditions.",
+	name: "randcm",
 	options: [
 		{
-			description: "The user to add to the balance of.",
-			name: "user",
-			required: true,
-			type: ApplicationCommandOptionType.USER
-		},
-		{
-			description: "The balance to add to the user.",
-			name: "coins",
-			required: true,
+			description: "The seed to use in the PRNG.",
+			name: "seed",
+			required: false,
 			type: ApplicationCommandOptionType.INTEGER
 		}
 	]
 } satisfies CreateGlobalApplicationCommandParams;
 
-export default addbalDefinition;
+export default randomChampionsMeetingDefinition;

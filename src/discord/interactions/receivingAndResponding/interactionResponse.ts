@@ -1,4 +1,4 @@
-import { literal, object, union } from "zod";
+import { literal, object, optional, union } from "zod";
 
 import autocompleteInteractionCallbackData from "./autocompleteInteractionCallbackData.js";
 import InteractionCallbackType from "./InteractionCallbackType.js";
@@ -20,7 +20,7 @@ export const pongResponse = object({
  * @internal
  */
 export const channelMessageWithSourceResponse = object({
-	data: messageInteractionCallbackData,
+	data: optional(messageInteractionCallbackData),
 	type: literal(InteractionCallbackType.CHANNEL_MESSAGE_WITH_SOURCE)
 });
 
@@ -30,6 +30,7 @@ export const channelMessageWithSourceResponse = object({
  * @internal
  */
 export const deferredChannelMessageWithSourceResponse = object({
+	data: optional(messageInteractionCallbackData),
 	type: literal(InteractionCallbackType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE)
 });
 
@@ -39,6 +40,7 @@ export const deferredChannelMessageWithSourceResponse = object({
  * @internal
  */
 export const deferredUpdateMessageResponse = object({
+	data: optional(messageInteractionCallbackData),
 	type: literal(InteractionCallbackType.DEFERRED_UPDATE_MESSAGE)
 });
 
@@ -48,7 +50,7 @@ export const deferredUpdateMessageResponse = object({
  * @internal
  */
 export const updateMessageResponse = object({
-	data: messageInteractionCallbackData,
+	data: optional(messageInteractionCallbackData),
 	type: literal(InteractionCallbackType.UPDATE_MESSAGE)
 });
 
@@ -58,7 +60,7 @@ export const updateMessageResponse = object({
  * @internal
  */
 export const applicationCommandAutocompleteResultResponse = object({
-	data: autocompleteInteractionCallbackData,
+	data: optional(autocompleteInteractionCallbackData),
 	type: literal(InteractionCallbackType.APPLICATION_COMMAND_AUTOCOMPLETE_RESULT)
 });
 
@@ -68,7 +70,7 @@ export const applicationCommandAutocompleteResultResponse = object({
  * @internal
  */
 export const modalResponse = object({
-	data: modalInteractionCallbackData,
+	data: optional(modalInteractionCallbackData),
 	type: literal(InteractionCallbackType.MODAL)
 });
 

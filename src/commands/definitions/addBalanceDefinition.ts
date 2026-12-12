@@ -3,20 +3,26 @@ import type CreateGlobalApplicationCommandParams from "../../discord/interaction
 import ApplicationCommandOptionType from "../../discord/interactions/applicationCommands/ApplicationCommandOptionType.js";
 
 /**
- * The `seedgen` command definition.
+ * The `addbal` command definition.
  * @internal
  */
-const seedgenDefinition = {
-	description: "Generate random seeds for a random number generator.",
-	name: "seedgen",
+const addBalanceDefinition = {
+	description: "Add to a user's coin balances.",
+	name: "addbal",
 	options: [
 		{
-			description: "The number of seeds to generate.",
-			name: "count",
-			required: false,
+			description: "The user to add to the balance of.",
+			name: "user",
+			required: true,
+			type: ApplicationCommandOptionType.USER
+		},
+		{
+			description: "The balance to add to the user.",
+			name: "coins",
+			required: true,
 			type: ApplicationCommandOptionType.INTEGER
 		}
 	]
 } satisfies CreateGlobalApplicationCommandParams;
 
-export default seedgenDefinition;
+export default addBalanceDefinition;

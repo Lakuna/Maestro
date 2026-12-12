@@ -3,20 +3,20 @@ import type CreateGlobalApplicationCommandParams from "../../discord/interaction
 import ApplicationCommandOptionType from "../../discord/interactions/applicationCommands/ApplicationCommandOptionType.js";
 
 /**
- * The `randcm` command definition.
+ * The `seedgen` command definition.
  * @internal
  */
-const randcmDefinition = {
-	description: "Generate random champions meeting conditions.",
-	name: "randcm",
+const seedGenerateDefinition = {
+	description: "Generate random seeds for a random number generator.",
+	name: "seedgen",
 	options: [
 		{
-			description: "The seed to use in the PRNG.",
-			name: "seed",
+			description: "The number of seeds to generate.",
+			name: "count",
 			required: false,
 			type: ApplicationCommandOptionType.INTEGER
 		}
 	]
 } satisfies CreateGlobalApplicationCommandParams;
 
-export default randcmDefinition;
+export default seedGenerateDefinition;

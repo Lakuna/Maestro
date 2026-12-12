@@ -1,19 +1,19 @@
 import "dotenv/config";
 
-import addbalDefinition from "./commands/definitions/addbalDefinition.js";
+import addBalanceDefinition from "./commands/definitions/addBalanceDefinition.js";
 import balanceDefinition from "./commands/definitions/balanceDefinition.js";
 import checkClassicMagicDeckDefinition from "./commands/definitions/checkClassicMagicDeckDefinition.js";
-import checkSealedDeckDefinition from "./commands/definitions/checkSealedDeck.js";
+import checkSealedDeckDefinition from "./commands/definitions/checkSealedDeckDefinition.js";
 import checkTribalWarsDeckDefinition from "./commands/definitions/checkTribalWarsDeckDefinition.js";
-import deckcheckDefinition from "./commands/definitions/deckcheckDefinition.js";
+import deckCheckDefinition from "./commands/definitions/deckCheckDefinition.js";
 import gambaDefinition from "./commands/definitions/gambaDefinition.js";
 import leaderboardDefinition from "./commands/definitions/leaderboardDefinition.js";
-import openpackDefinition from "./commands/definitions/openpackDefinition.js";
+import openPackDefinition from "./commands/definitions/openPackDefinition.js";
 import payDefinition from "./commands/definitions/payDefinition.js";
-import randcmDefinition from "./commands/definitions/randcmDefinition.js";
-import sealedpoolDefinition from "./commands/definitions/sealedpool.js";
-import seedgenDefinition from "./commands/definitions/seedgen.js";
-import setbalDefinition from "./commands/definitions/setbalDefinition.js";
+import randomChampionsMeetingDefinition from "./commands/definitions/randomChampionsMeetingDefinition.js";
+import sealedPoolDefinition from "./commands/definitions/sealedPoolDefinition.js";
+import seedGenerateDefinition from "./commands/definitions/seedGenerateDefinition.js";
+import setBalanceDefinition from "./commands/definitions/setBalanceDefinition.js";
 import timerDefinition from "./commands/definitions/timerDefinition.js";
 import createGlobalApplicationCommand from "./discord/interactions/applicationCommands/createGlobalApplicationCommand.js";
 
@@ -24,20 +24,20 @@ if (!name) {
 }
 
 const definitions = [
-	addbalDefinition,
+	addBalanceDefinition,
 	balanceDefinition,
 	checkClassicMagicDeckDefinition,
 	checkSealedDeckDefinition,
 	checkTribalWarsDeckDefinition,
-	deckcheckDefinition,
+	deckCheckDefinition,
 	gambaDefinition,
-	openpackDefinition,
+	openPackDefinition,
 	leaderboardDefinition,
 	payDefinition,
-	randcmDefinition,
-	sealedpoolDefinition,
-	seedgenDefinition,
-	setbalDefinition,
+	randomChampionsMeetingDefinition,
+	sealedPoolDefinition,
+	seedGenerateDefinition,
+	setBalanceDefinition,
 	timerDefinition
 ];
 // eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types

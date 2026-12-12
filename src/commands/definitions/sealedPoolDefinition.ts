@@ -6,7 +6,7 @@ import ApplicationCommandOptionType from "../../discord/interactions/application
  * The `sealedpool` command definition.
  * @internal
  */
-const sealedpoolDefinition = {
+const sealedPoolDefinition = {
 	/* eslint-disable @typescript-eslint/naming-convention */
 	description:
 		"Open multiple packs for a specific set and combine the results into a card pool.",
@@ -31,4 +31,4 @@ const sealedpoolDefinition = {
 	/* eslint-enable @typescript-eslint/naming-convention */
 } satisfies CreateGlobalApplicationCommandParams;
 
-export default sealedpoolDefinition;
+export default sealedPoolDefinition;

@@ -6,7 +6,7 @@ import ApplicationCommandOptionType from "../../discord/interactions/application
  * The `deckcheck` command definition.
  * @internal
  */
-const deckcheckDefinition = {
+const deckCheckDefinition = {
 	/* eslint-disable @typescript-eslint/naming-convention */
 	description: "Check a deck for a specific format.",
 	name: "deckcheck",
@@ -69,4 +69,4 @@ const deckcheckDefinition = {
 	/* eslint-enable @typescript-eslint/naming-convention */
 } satisfies CreateGlobalApplicationCommandParams;
 
-export default deckcheckDefinition;
+export default deckCheckDefinition;

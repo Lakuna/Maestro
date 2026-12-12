@@ -6,7 +6,7 @@ import ApplicationCommandOptionType from "../../discord/interactions/application
  * The `openpack` command definition.
  * @internal
  */
-const openpackDefinition = {
+const openPackDefinition = {
 	/* eslint-disable @typescript-eslint/naming-convention */
 	description: "Open a pack for a specific set.",
 	name: "openpack",
@@ -29,4 +29,4 @@ const openpackDefinition = {
 	/* eslint-enable @typescript-eslint/naming-convention */
 } satisfies CreateGlobalApplicationCommandParams;
 
-export default openpackDefinition;
+export default openPackDefinition;

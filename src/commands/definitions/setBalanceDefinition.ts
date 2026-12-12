@@ -6,7 +6,7 @@ import ApplicationCommandOptionType from "../../discord/interactions/application
  * The `setbal` command definition.
  * @internal
  */
-const setbalDefinition = {
+const setBalanceDefinition = {
 	description: "Set a user's coin balance.",
 	name: "setbal",
 	options: [
@@ -25,4 +25,4 @@ const setbalDefinition = {
 	]
 } satisfies CreateGlobalApplicationCommandParams;
 
-export default setbalDefinition;
+export default setBalanceDefinition;

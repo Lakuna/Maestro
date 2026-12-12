@@ -3,7 +3,7 @@ import type { infer as infer_ } from "zod";
 import { uniformInt } from "pure-rand/distribution/uniformInt";
 import { xoroshiro128plus } from "pure-rand/generator/xoroshiro128plus";
 
-import type applicationCommandData from "../../discord/interactions/receivingAndResponding/applicationCommandData.js";
+import type { applicationCommandInteraction } from "../../discord/interactions/receivingAndResponding/interaction.js";
 import type interactionResponse from "../../discord/interactions/receivingAndResponding/interactionResponse.js";
 import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
@@ -14,14 +14,14 @@ import defaultSeed from "../../utility/defaultSeed.js";
 
 /**
  * Handle the `seedgen` command.
- * @param commandData - The Discord application command data.
+ * @param data - The application command data.
  * @returns The Discord interaction response.
  * @internal
  */
-export default function seedgenHandler(
-	commandData: DeepReadonly<infer_<typeof applicationCommandData>>
+export default function seedGenerateHandler(
+	data: DeepReadonly<infer_<typeof applicationCommandInteraction>>
 ): infer_<typeof interactionResponse> {
-	const countOption = commandData.options?.find(
+	const countOption = data.data.options?.find(
 		({ name, type }) =>
 			name === "count" && type === ApplicationCommandOptionType.INTEGER
 	);

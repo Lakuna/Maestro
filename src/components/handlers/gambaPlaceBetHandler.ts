@@ -7,26 +7,23 @@ import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 import ComponentType from "../../discord/components/ComponentType.js";
 import TextInputStyle from "../../discord/components/TextInputStyle.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
-import {
-	PLACEBETMODAL_COINS_ID,
-	PLACEBETMODAL_ID,
-	PLACEBETMODAL_VALUE_ID
-} from "../../modals/definitions/placebetmodalDefinition.js";
+import Modal from "../../modals/definitions/Modal.js";
+import ModalComponent from "../../modals/definitions/ModalComponent.js";
 
 /**
  * Handle the gambling instance `placebet` button message component.
- * @param commandData - The Discord application command data.
+ * @param data - The application command data.
  * @returns The Discord interaction response.
  * @internal
  */
 export default function gambaPlaceBetHandler(
-	commandData: DeepReadonly<infer_<typeof messageComponentInteraction>>
+	data: DeepReadonly<infer_<typeof messageComponentInteraction>>
 ): infer_<typeof interactionResponse> {
-	if (!commandData.message) {
+	if (!data.message) {
 		throw new Error("No message.");
 	}
 
-	const [embed] = commandData.message.embeds;
+	const [embed] = data.message.embeds;
 	if (!embed) {
 		throw new Error("No embed.");
 	}
@@ -53,7 +50,7 @@ export default function gambaPlaceBetHandler(
 			components: [
 				{
 					component: {
-						custom_id: PLACEBETMODAL_VALUE_ID,
+						custom_id: ModalComponent.PLACE_BET_VALUE,
 						options: values.map((value) => ({ label: value, value })),
 						type: ComponentType.RADIO_GROUP
 					},
@@ -63,7 +60,7 @@ export default function gambaPlaceBetHandler(
 				},
 				{
 					component: {
-						custom_id: PLACEBETMODAL_COINS_ID,
+						custom_id: ModalComponent.PLACE_BET_COINS,
 						style: TextInputStyle.SHORT,
 						type: ComponentType.TEXT_INPUT
 					},
@@ -73,7 +70,7 @@ export default function gambaPlaceBetHandler(
 					type: ComponentType.LABEL
 				}
 			],
-			custom_id: PLACEBETMODAL_ID,
+			custom_id: Modal.PLACE_BET,
 			title: "Place Bet"
 		},
 		type: InteractionCallbackType.MODAL

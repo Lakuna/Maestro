@@ -1,0 +1,8 @@
+enum Modal {
+	CHECK_CLASSIC_MAGIC_DECK = "ccmdmodal",
+	CHECK_SEALED_DECK = "csdmodal",
+	CHECK_TRIBAL_WARS_DECK = "ctwdmodal",
+	PLACE_BET = "placebetmodal"
+}
+
+export default Modal;

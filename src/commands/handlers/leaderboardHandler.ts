@@ -1,75 +1,50 @@
+import type { Context } from "hono";
 import type { infer as infer_ } from "zod";
 
-import { desc } from "drizzle-orm";
+import type { applicationCommandInteraction } from "../../discord/interactions/receivingAndResponding/interaction.js";
+import type interactionResponse from "../../discord/interactions/receivingAndResponding/interactionResponse.js";
+import type { DeepReadonly } from "../../utility/DeepReadonly.js";
 
-import type editWebhookMessageBody from "../../discord/resources/webhook/editWebhookMessageBody.js";
+import editOriginalInteractionResponse from "../../discord/interactions/receivingAndResponding/editOriginalInteractionResponse.js";
+import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
+import responseForError from "../../utility/responseForError.js";
+import responseForLeaderboard from "../../utility/responseForLeaderboard.js";
+import waitUntil from "../../utility/waitUntil.js";
 
-import {
-	LEADERBOARD_NEXT_ID,
-	LEADERBOARD_PREVIOUS_ID
-} from "../../components/definitions/leaderboard.js";
-import db from "../../db/db.js";
-import { usersTable } from "../../db/schema.js";
-import ButtonStyle from "../../discord/components/ButtonStyle.js";
-import ComponentType from "../../discord/components/ComponentType.js";
-import EmbedType from "../../discord/resources/message/EmbedType.js";
-
-const PAGE_SIZE = 10;
+const leaderboardHandlerDeferred = async (
+	data: DeepReadonly<infer_<typeof applicationCommandInteraction>>,
+	page: number
+): Promise<void> => {
+	try {
+		await editOriginalInteractionResponse(
+			data.application_id,
+			data.token,
+			(await responseForLeaderboard(page)).data
+		);
+	} catch (e) {
+		await editOriginalInteractionResponse(
+			data.application_id,
+			data.token,
+			responseForError(e).data
+		);
+	}
+};
 
 /**
  * Handle the `leaderboard` command.
+ * @param context - The Hono context.
+ * @param data - The application command data.
  * @param page - The page to display.
  * @returns The Discord interaction response.
  * @internal
  */
-export default async function leaderboardHandler(
+export default function leaderboardHandler(
+	// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
+	context: Context,
+	data: DeepReadonly<infer_<typeof applicationCommandInteraction>>,
 	page = 0
-): Promise<infer_<typeof editWebhookMessageBody>> {
-	const offset = page * PAGE_SIZE;
+): infer_<typeof interactionResponse> {
+	waitUntil(context, leaderboardHandlerDeferred(data, page));
 
-	const users = await db
-		.select()
-		.from(usersTable)
-		.orderBy(desc(usersTable.coins))
-		.offset(offset)
-		.limit(PAGE_SIZE);
-
-	return {
-		/* eslint-disable @typescript-eslint/naming-convention */
-		components: [
-			{
-				components: [
-					{
-						custom_id: LEADERBOARD_PREVIOUS_ID,
-						disabled: page < 1,
-						label: "◀",
-						style: ButtonStyle.SECONDARY,
-						type: ComponentType.BUTTON
-					},
-					{
-						custom_id: LEADERBOARD_NEXT_ID,
-						disabled: users.length < PAGE_SIZE,
-						label: "▶",
-						style: ButtonStyle.SECONDARY,
-						type: ComponentType.BUTTON
-					}
-				],
-				type: ComponentType.ACTION_ROW
-			}
-		],
-		embeds: [
-			{
-				description: users
-					.map(
-						// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
-						(user, i) =>
-							`${(1 + offset + i).toString()}. <@${user.id}> ${user.coins.toString()}`
-					)
-					.join("\n"),
-				title: `Coins Leaderboard (Page ${(1 + page).toString()})`,
-				type: EmbedType.RICH
-			}
-		]
-		/* eslint-enable @typescript-eslint/naming-convention */
-	};
+	return { type: InteractionCallbackType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE };
 }
