@@ -26,6 +26,8 @@ export default function handleModalSubmit(
 	data: DeepReadonly<infer_<typeof modalSubmitInteraction>>
 ): infer_<typeof interactionResponse> {
 	if (!isModal(data.data.custom_id)) {
+		// eslint-disable-next-line no-console
+		console.error(`"${data.data.custom_id}" not in ${JSON.stringify(Modal)}`);
 		throw new Error(`Invalid modal ID \`${data.data.custom_id}\`.`);
 	}
 
