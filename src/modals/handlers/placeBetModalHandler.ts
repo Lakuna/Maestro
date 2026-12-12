@@ -169,7 +169,7 @@ const placeBetModalHandlerDeferred = async (
 				{
 					description:
 						existingBet ?
-							`Added ${coins.toString()} coins to your existing ${existingBet.coins.toString()} coin bet on \`${existingBet.optionValue}\`.`
+							`Added ${coins.toString()} coins to your existing ${(existingBet.coins - coins).toString()} coin bet on \`${existingBet.optionValue}\`.`
 						:	`Bet ${coins.toString()} coins on \`${valueComponent.value ?? "null"}\`.`,
 					title: "Place Bet Feedback",
 					type: EmbedType.RICH
