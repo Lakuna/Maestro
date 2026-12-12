@@ -1,4 +1,5 @@
 enum ModalComponent {
+	CALL_BET_VALUE = "callbetmodalvalue",
 	CHECK_CLASSIC_MAGIC_DECK_DECKLIST = "ccmdmodaldecklist",
 	CHECK_SEALED_DECK_DECKLIST = "csdmodaldecklist",
 	CHECK_SEALED_DECK_SEEDS = "csdmodalseeds",

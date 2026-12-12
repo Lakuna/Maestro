@@ -18,6 +18,8 @@ import ComponentType from "../../discord/components/ComponentType.js";
 import createFollowupMessage from "../../discord/interactions/receivingAndResponding/createFollowupMessage.js";
 import editOriginalInteractionResponse from "../../discord/interactions/receivingAndResponding/editOriginalInteractionResponse.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
+import EmbedType from "../../discord/resources/message/EmbedType.js";
+import MessageFlag from "../../discord/resources/message/MessageFlag.js";
 import findComponent from "../../utility/findComponent.js";
 import responseForError from "../../utility/responseForError.js";
 import responseForGamba from "../../utility/responseForGamba.js";
@@ -133,7 +135,7 @@ const placeBetModalHandlerDeferred = async (
 		const newBet = {
 			coins,
 			gambaId,
-			optionValue: valueComponent.value ?? "",
+			optionValue: valueComponent.value ?? "null",
 			userId: commandUser.id
 		};
 		await db
@@ -161,6 +163,20 @@ const placeBetModalHandlerDeferred = async (
 			data.token,
 			responseForGamba(gamba, options, bets).data
 		);
+
+		await createFollowupMessage(data.application_id, data.token, {
+			embeds: [
+				{
+					description:
+						existingBet ?
+							`Added ${coins.toString()} coins to your existing ${existingBet.coins.toString()} coin bet on \`${existingBet.optionValue}\`.`
+						:	`Bet ${coins.toString()} coins on \`${valueComponent.value ?? "null"}\`.`,
+					title: "Place Bet Feedback",
+					type: EmbedType.RICH
+				}
+			],
+			flags: MessageFlag.EPHEMERAL
+		});
 	} catch (e) {
 		await createFollowupMessage(
 			data.application_id,

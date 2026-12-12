@@ -7,6 +7,7 @@ import type { DeepReadonly } from "../utility/DeepReadonly.js";
 
 import InteractionCallbackType from "../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
 import Component from "./definitions/Component.js";
+import gambaCallHandler from "./handlers/gambaCallHandler.js";
 import gambaOpenCloseHandler from "./handlers/gambaOpenCloseHandler.js";
 import gambaPlaceBetHandler from "./handlers/gambaPlaceBetHandler.js";
 import leaderboardPreviousNextHandler from "./handlers/leaderboardPreviousNextHandler.js";
@@ -32,6 +33,7 @@ export default function handleMessageComponent(
 
 	switch (data.data.custom_id) {
 		case Component.GAMBA_CALL:
+			return gambaCallHandler(data);
 		case Component.GAMBA_CANCEL:
 			return {
 				data: { content: "TODO" },

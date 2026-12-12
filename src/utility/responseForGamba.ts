@@ -11,7 +11,7 @@ import ComponentType from "../discord/components/ComponentType.js";
 import InteractionCallbackType from "../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
 import EmbedType from "../discord/resources/message/EmbedType.js";
 
-const TAKEOUT_RATE = 0; // Usually somewhere around 15% or 20%.
+export const TAKEOUT_RATE = 0; // Usually somewhere around 15% or 20%.
 const MIN_ODDS = new BigNumber(1, 9);
 
 /**
@@ -79,10 +79,11 @@ export default function responseForGamba(
 			],
 			embeds: [
 				{
-					description:
+					description: `${
 						gamba.winningOptionValue ? `${gamba.winningOptionValue} won.`
-						: gamba.isClosed ? "Waiting for result."
-						: "Open for betting.",
+						: gamba.isClosed ? `Waiting for result.`
+						: `Open for betting.`
+					} ${netPool.toFixed(2)} coin pool.`,
 					fields: options.map((option) => {
 						const optionPool = bets
 							.filter(

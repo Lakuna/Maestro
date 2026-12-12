@@ -1,4 +1,5 @@
 enum Modal {
+	CALL_BET = "callbetmodal",
 	CHECK_CLASSIC_MAGIC_DECK = "ccmdmodal",
 	CHECK_SEALED_DECK = "csdmodal",
 	CHECK_TRIBAL_WARS_DECK = "ctwdmodal",

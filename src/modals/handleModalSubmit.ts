@@ -6,6 +6,7 @@ import type interactionResponse from "../discord/interactions/receivingAndRespon
 import type { DeepReadonly } from "../utility/DeepReadonly.js";
 
 import Modal from "./definitions/Modal.js";
+import callBetModalHandler from "./handlers/callBetModalHandler.js";
 import checkClassicMagicDeckModalHandler from "./handlers/checkClassicMagicDeckModalHandler.js";
 import checkSealedDeckModalHandler from "./handlers/checkSealedDeckModalHandler.js";
 import checkTribalWarsDeckModalHandler from "./handlers/checkTribalWarsDeckModalHandler.js";
@@ -31,6 +32,8 @@ export default function handleModalSubmit(
 	}
 
 	switch (data.data.custom_id) {
+		case Modal.CALL_BET:
+			return callBetModalHandler(context, data);
 		case Modal.CHECK_CLASSIC_MAGIC_DECK:
 			return checkClassicMagicDeckModalHandler(context, data);
 		case Modal.CHECK_SEALED_DECK:

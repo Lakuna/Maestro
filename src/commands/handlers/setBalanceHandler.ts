@@ -11,6 +11,7 @@ import ApplicationCommandOptionType from "../../discord/interactions/application
 import editOriginalInteractionResponse from "../../discord/interactions/receivingAndResponding/editOriginalInteractionResponse.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
 import EmbedType from "../../discord/resources/message/EmbedType.js";
+import MessageFlag from "../../discord/resources/message/MessageFlag.js";
 import Permissions from "../../discord/topics/permissions/Permissions.js";
 import responseForError from "../../utility/responseForError.js";
 import waitUntil from "../../utility/waitUntil.js";
@@ -81,5 +82,8 @@ export default function setBalanceHandler(
 
 	waitUntil(context, setBalanceHandlerDeferred(data));
 
-	return { type: InteractionCallbackType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE };
+	return {
+		data: { flags: MessageFlag.EPHEMERAL },
+		type: InteractionCallbackType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE
+	};
 }
