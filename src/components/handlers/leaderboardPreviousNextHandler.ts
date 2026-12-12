@@ -43,20 +43,11 @@ const leaderboardPreviousNextHandlerDeferred = async (
 			(await responseForLeaderboard(page + offset)).data
 		);
 	} catch (e) {
-		if (data.message?.id) {
-			await editWebhookMessage(
-				data.application_id,
-				data.token,
-				data.message.id,
-				responseForError(e).data
-			);
-		} else {
-			await createFollowupMessage(
-				data.application_id,
-				data.token,
-				responseForError(e).data
-			);
-		}
+		await createFollowupMessage(
+			data.application_id,
+			data.token,
+			responseForError(e).data
+		);
 	}
 };
 

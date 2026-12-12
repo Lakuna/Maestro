@@ -15,6 +15,7 @@ import {
 	usersTable
 } from "../../db/schema.js";
 import ComponentType from "../../discord/components/ComponentType.js";
+import createFollowupMessage from "../../discord/interactions/receivingAndResponding/createFollowupMessage.js";
 import editOriginalInteractionResponse from "../../discord/interactions/receivingAndResponding/editOriginalInteractionResponse.js";
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
 import findComponent from "../../utility/findComponent.js";
@@ -153,7 +154,7 @@ const placeBetModalHandlerDeferred = async (
 			responseForGamba(gamba, options, bets).data
 		);
 	} catch (e) {
-		await editOriginalInteractionResponse(
+		await createFollowupMessage(
 			data.application_id,
 			data.token,
 			responseForError(e).data
