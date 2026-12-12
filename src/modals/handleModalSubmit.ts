@@ -26,7 +26,7 @@ export default function handleModalSubmit(
 	data: DeepReadonly<infer_<typeof modalSubmitInteraction>>
 ): infer_<typeof interactionResponse> {
 	if (!isModal(data.data.custom_id)) {
-		throw new Error("Invalid modal ID.");
+		throw new Error(`Invalid modal ID \`${data.data.custom_id}\`.`);
 	}
 
 	switch (data.data.custom_id) {
@@ -39,6 +39,6 @@ export default function handleModalSubmit(
 		case Modal.PLACE_BET:
 			return placeBetModalHandler(context, data);
 		default:
-			throw new Error("Invalid modal ID.");
+			return data.data.custom_id;
 	}
 }

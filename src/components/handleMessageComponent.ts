@@ -5,6 +5,7 @@ import type { messageComponentInteraction } from "../discord/interactions/receiv
 import type interactionResponse from "../discord/interactions/receivingAndResponding/interactionResponse.js";
 import type { DeepReadonly } from "../utility/DeepReadonly.js";
 
+import InteractionCallbackType from "../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
 import Component from "./definitions/Component.js";
 import gambaPlaceBetHandler from "./handlers/gambaPlaceBetHandler.js";
 import leaderboardPreviousNextHandler from "./handlers/leaderboardPreviousNextHandler.js";
@@ -24,10 +25,18 @@ export default function handleMessageComponent(
 	data: DeepReadonly<infer_<typeof messageComponentInteraction>>
 ): infer_<typeof interactionResponse> {
 	if (!isComponent(data.data.custom_id)) {
-		throw new Error("Invalid component ID.");
+		throw new Error(`Invalid component ID \`${data.data.custom_id}\`.`);
 	}
 
 	switch (data.data.custom_id) {
+		case Component.GAMBA_CALL:
+		case Component.GAMBA_CANCEL:
+		case Component.GAMBA_CLOSE:
+		case Component.GAMBA_OPEN:
+			return {
+				data: { content: "TODO" },
+				type: InteractionCallbackType.CHANNEL_MESSAGE_WITH_SOURCE
+			};
 		case Component.GAMBA_PLACE_BET:
 			return gambaPlaceBetHandler(data);
 		case Component.LEADERBOARD_NEXT:
@@ -35,6 +44,6 @@ export default function handleMessageComponent(
 		case Component.LEADERBOARD_PREVIOUS:
 			return leaderboardPreviousNextHandler(context, data, -1);
 		default:
-			throw new Error("Invalid component ID.");
+			return data.data.custom_id;
 	}
 }

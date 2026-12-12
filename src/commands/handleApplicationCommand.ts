@@ -80,6 +80,6 @@ export default function handleApplicationCommand(
 		case timerDefinition.name:
 			return timerHandler(data);
 		default:
-			throw new Error("Invalid command name.");
+			throw new Error(`Invalid command name \`${data.data.name}\`.`);
 	}
 }
