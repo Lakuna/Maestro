@@ -105,7 +105,7 @@ const callBetModalHandlerDeferred = async (
 			await db
 				.update(usersTable)
 				.set({
-					coins: sql`${usersTable.coins} + ${(bet.coins / winningPool) * netPool}`
+					coins: sql`${usersTable.coins} + ${Math.round((bet.coins / winningPool) * netPool)}`
 				})
 				.where(eq(usersTable.id, bet.userId));
 		}
@@ -128,7 +128,7 @@ const callBetModalHandlerDeferred = async (
 						.map(
 							// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
 							(bet) =>
-								`- <@${bet.userId}> won ${((bet.coins / winningPool) * netPool).toString()} coins.`
+								`- <@${bet.userId}> won ${Math.round((bet.coins / winningPool) * netPool).toString()} coins.`
 						)
 						.join("\n"),
 					title: `Gambling Instance #${gambaId.toString()} Payouts`,

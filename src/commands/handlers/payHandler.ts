@@ -62,14 +62,18 @@ const payHandlerDeferred = async (
 
 		await db
 			.update(usersTable)
-			.set({ coins: sql`${usersTable.coins} - ${coinsOption.value}` })
+			.set({
+				coins: sql`${usersTable.coins} - ${Math.round(coinsOption.value)}`
+			})
 			.where(eq(usersTable.id, commandUser.id));
 
 		await db
 			.insert(usersTable)
-			.values({ coins: coinsOption.value, id: userOption.value })
+			.values({ coins: Math.round(coinsOption.value), id: userOption.value })
 			.onConflictDoUpdate({
-				set: { coins: sql`${usersTable.coins} + ${coinsOption.value}` },
+				set: {
+					coins: sql`${usersTable.coins} + ${Math.round(coinsOption.value)}`
+				},
 				target: usersTable.id
 			});
 

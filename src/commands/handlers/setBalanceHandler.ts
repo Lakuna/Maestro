@@ -38,9 +38,9 @@ const setBalanceHandlerDeferred = async (
 
 		await db
 			.insert(usersTable)
-			.values({ coins: coinsOption.value, id: userOption.value })
+			.values({ coins: Math.round(coinsOption.value), id: userOption.value })
 			.onConflictDoUpdate({
-				set: { coins: coinsOption.value },
+				set: { coins: Math.round(coinsOption.value) },
 				target: usersTable.id
 			});
 

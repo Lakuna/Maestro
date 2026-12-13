@@ -129,7 +129,7 @@ const placeBetModalHandlerDeferred = async (
 
 		await db
 			.update(usersTable)
-			.set({ coins: sql`${usersTable.coins} - ${coins}` })
+			.set({ coins: sql`${usersTable.coins} - ${Math.round(coins)}` })
 			.where(eq(usersTable.id, commandUser.id));
 
 		const newBet = {

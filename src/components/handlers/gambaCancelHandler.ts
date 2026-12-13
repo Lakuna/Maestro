@@ -73,7 +73,7 @@ const gambaCancelHandlerDeferred = async (
 			// eslint-disable-next-line no-await-in-loop
 			await db
 				.update(usersTable)
-				.set({ coins: sql`${usersTable.coins} + ${bet.coins}` })
+				.set({ coins: sql`${usersTable.coins} + ${Math.round(bet.coins)}` })
 				.where(eq(usersTable.id, bet.userId));
 		}
 
