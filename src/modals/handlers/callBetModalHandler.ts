@@ -100,13 +100,13 @@ const callBetModalHandlerDeferred = async (
 		);
 		// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
 		const winningPool = winningBets.reduce((out, bet) => out + bet.coins, 0);
+		const betReturn = (coins: number): number =>
+			Math.round(Math.min((coins / winningPool) * netPool, coins * (10 / 9)));
 		for (const bet of winningBets) {
 			// eslint-disable-next-line no-await-in-loop
 			await db
 				.update(usersTable)
-				.set({
-					coins: sql`${usersTable.coins} + ${Math.round((bet.coins / winningPool) * netPool)}`
-				})
+				.set({ coins: sql`${usersTable.coins} + ${betReturn(bet.coins)}` })
 				.where(eq(usersTable.id, bet.userId));
 		}
 
@@ -128,7 +128,7 @@ const callBetModalHandlerDeferred = async (
 						.map(
 							// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
 							(bet) =>
-								`- <@${bet.userId}> won ${Math.round((bet.coins / winningPool) * netPool).toString()} coins.`
+								`- <@${bet.userId}> won ${betReturn(bet.coins).toString()} coins.`
 						)
 						.join("\n"),
 					title: `Gambling Instance #${gambaId.toString()} Payouts`,
