@@ -9,7 +9,8 @@ enum Component {
 	GAMBA_OPEN = "gambaopen",
 	GAMBA_PLACE_BET = "gambaplacebet",
 	LEADERBOARD_NEXT = "leaderboardnext",
-	LEADERBOARD_PREVIOUS = "leaderboardprevious"
+	LEADERBOARD_PREVIOUS = "leaderboardprevious",
+	LEADERBOARD_REFRESH = "leaderboardrefresh"
 }
 
 export default Component;

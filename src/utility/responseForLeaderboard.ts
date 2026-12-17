@@ -46,6 +46,12 @@ export default async function responseForLeaderboard(
 							type: ComponentType.BUTTON
 						},
 						{
+							custom_id: Component.LEADERBOARD_REFRESH,
+							label: "🗘",
+							style: ButtonStyle.SECONDARY,
+							type: ComponentType.BUTTON
+						},
+						{
 							custom_id: Component.LEADERBOARD_NEXT,
 							disabled: users.length < PAGE_SIZE,
 							label: "▶",

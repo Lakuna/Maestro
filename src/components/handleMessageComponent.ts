@@ -46,6 +46,8 @@ export default function handleMessageComponent(
 			return leaderboardPreviousNextHandler(context, data, 1);
 		case Component.LEADERBOARD_PREVIOUS:
 			return leaderboardPreviousNextHandler(context, data, -1);
+		case Component.LEADERBOARD_REFRESH:
+			return leaderboardPreviousNextHandler(context, data, 0);
 		default:
 			return data.data.custom_id;
 	}
