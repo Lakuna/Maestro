@@ -45,6 +45,7 @@ export default function checkPauperDuelCommanderDeckHandler(
 				{
 					component: {
 						custom_id: ModalComponent.CHECK_PAUPER_DUEL_COMMANDER_DECK_PARTNER,
+						required: false,
 						style: TextInputStyle.SHORT,
 						type: ComponentType.TEXT_INPUT,
 						value: partner

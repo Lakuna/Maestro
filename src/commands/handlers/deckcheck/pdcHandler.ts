@@ -16,7 +16,7 @@ const stringifyErrors = (
 ): string[] =>
 	errors.map(
 		(error) =>
-			`${error.message}${error.cards.length ? `${error.cards.join(", ")}.` : ""}`
+			`${error.message}${error.cards.length ? ` ${error.message.endsWith(".") ? "Cards:" : ""}${error.cards.join(", ")}.` : ""}`
 	);
 
 /**
