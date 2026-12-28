@@ -41,6 +41,7 @@ export default async function pdcHandler(
 		:	"`undefined`";
 
 	const errors = [];
+	const warnings = [];
 
 	if (deck.boards["sideboard"]?.length) {
 		errors.push("Pauper Duel Commander decks may not have sideboards.");
@@ -63,18 +64,14 @@ export default async function pdcHandler(
 		const commanderCard = mainboard.find(
 			(cards) => cards.card.name === commander
 		)?.card;
-		if (!commanderCard) {
-			throw new Error("Failed to locate commander in decklist.");
-		}
 
 		const partnerCard = mainboard.find(
 			(cards) => cards.card.name === partner
 		)?.card;
-		if (!partnerCard) {
-			throw new Error("Failed to locate partner commander in decklist.");
-		}
 
 		if (
+			commanderCard &&
+			partnerCard &&
 			(!(commanderCard.text?.includes("Partner") ?? false) ||
 				!(partnerCard.text?.includes("Partner") ?? false)) &&
 			(!(commanderCard.text?.includes("Choose a Background") ?? false) ||
@@ -82,6 +79,10 @@ export default async function pdcHandler(
 		) {
 			errors.push(
 				"If a partner is specified, either the commander and partner must both have partner or the commander must have choose a background and the partner must be a background."
+			);
+		} else {
+			warnings.push(
+				`Manually validate the legality of the commander pair ${commander} and ${partner}.`
 			);
 		}
 	}
@@ -119,7 +120,7 @@ export default async function pdcHandler(
 	}
 
 	errors.push(...stringifyErrors(validation.data.errors));
-	errors.push(...stringifyErrors(validation.data.warnings));
+	warnings.push(...stringifyErrors(validation.data.warnings));
 
 	const fields = [
 		{ inline: true, name: "Commander", value: commander },
@@ -131,7 +132,7 @@ export default async function pdcHandler(
 			embeds: [
 				{
 					color: 0xff0000,
-					description: `${deckNameStr} is not a legal Pauper Duel Commander deck.\n${makeMarkdownList(errors)}`,
+					description: `${deckNameStr} is not a legal Pauper Duel Commander deck.\n${makeMarkdownList(errors)}${warnings.length ? `\n\nWarnings:\n${makeMarkdownList(warnings)}` : ""}`,
 					fields,
 					title: "Illegal Deck"
 				}
@@ -143,7 +144,7 @@ export default async function pdcHandler(
 		embeds: [
 			{
 				color: 0x00ff00,
-				description: `${deckNameStr} is a legal Pauper Duel Commander deck.`,
+				description: `${deckNameStr} is a legal Pauper Duel Commander deck.${warnings.length ? `\n\nWarnings:\n${makeMarkdownList(warnings)}` : ""}`,
 				fields,
 				title: "Legal Deck"
 			}
