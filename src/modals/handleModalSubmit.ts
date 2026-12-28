@@ -8,12 +8,19 @@ import type { DeepReadonly } from "../utility/DeepReadonly.js";
 import Modal from "./definitions/Modal.js";
 import callBetModalHandler from "./handlers/callBetModalHandler.js";
 import checkClassicMagicDeckModalHandler from "./handlers/checkClassicMagicDeckModalHandler.js";
+import checkPauperDuelCommanderDeckModalHandler from "./handlers/checkPauperDuelCommanderDeckModalHandler.js";
 import checkSealedDeckModalHandler from "./handlers/checkSealedDeckModalHandler.js";
 import checkTribalWarsDeckModalHandler from "./handlers/checkTribalWarsDeckModalHandler.js";
 import placeBetModalHandler from "./handlers/placeBetModalHandler.js";
 
 const isModal = (id: string): id is Modal =>
 	Object.values<string>(Modal).includes(id);
+
+const assertNever = (value: never): never => {
+	throw new Error(
+		`Unexpected value \`${JSON.stringify(value)}\` of modal custom ID.`
+	);
+};
 
 /**
  * Handle a Discord modal submit interaction.
@@ -36,6 +43,8 @@ export default function handleModalSubmit(
 			return callBetModalHandler(context, data);
 		case Modal.CHECK_CLASSIC_MAGIC_DECK:
 			return checkClassicMagicDeckModalHandler(context, data);
+		case Modal.CHECK_PAUPER_DUEL_COMMANDER_DECK:
+			return checkPauperDuelCommanderDeckModalHandler(context, data);
 		case Modal.CHECK_SEALED_DECK:
 			return checkSealedDeckModalHandler(context, data);
 		case Modal.CHECK_TRIBAL_WARS_DECK:
@@ -43,6 +52,6 @@ export default function handleModalSubmit(
 		case Modal.PLACE_BET:
 			return placeBetModalHandler(context, data);
 		default:
-			return data.data.custom_id;
+			return assertNever(data.data.custom_id);
 	}
 }

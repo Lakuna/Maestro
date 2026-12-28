@@ -20,8 +20,10 @@ import simplifyDeck from "../../mtg/simplifyDeck.js";
 import responseForError from "../../utility/responseForError.js";
 import stringToSeeds from "../../utility/stringToSeeds.js";
 import waitUntil from "../../utility/waitUntil.js";
+import checkPauperDuelCommanderDeckHandler from "./checkPauperDuelCommanderDeckHandler.js";
 import checkSealedDeckHandler from "./checkSealedDeckHandler.js";
 import classicHandler from "./deckcheck/classicHandler.js";
+import pdcHandler from "./deckcheck/pdcHandler.js";
 import sealedHandler from "./deckcheck/sealedHandler.js";
 import tribalHandler from "./deckcheck/tribalHandler.js";
 
@@ -47,28 +49,44 @@ const deckCheckHandlerDeferred = async (
 			case "classic":
 				body = classicHandler(deck);
 				break;
+			case "pdc": {
+				const commanderOption = subcommandOption.options?.find(
+					({ name, type }) =>
+						name === "commander" && type === ApplicationCommandOptionType.STRING
+				);
+				const commander =
+					typeof commanderOption?.value === "string" ?
+						commanderOption.value
+					:	void 0;
+
+				const partnerOption = subcommandOption.options?.find(
+					({ name, type }) =>
+						name === "partner" && type === ApplicationCommandOptionType.STRING
+				);
+				const partner =
+					typeof partnerOption?.value === "string" ?
+						partnerOption.value
+					:	void 0;
+
+				body = await pdcHandler(deck, commander ?? "", partner ?? "");
+				break;
+			}
 			case "sealed": {
 				const setOption = subcommandOption.options?.find(
 					({ name, type }) =>
 						name === "set" && type === ApplicationCommandOptionType.STRING
 				);
-				if (typeof setOption?.value !== "string") {
-					throw new Error("Invalid set value.");
-				}
+				const set =
+					typeof setOption?.value === "string" ? setOption.value : void 0;
 
 				const seedsOption = subcommandOption.options?.find(
 					({ name, type }) =>
 						name === "seeds" && type === ApplicationCommandOptionType.STRING
 				);
-				if (typeof seedsOption?.value !== "string") {
-					throw new Error("Invalid set value.");
-				}
+				const seeds =
+					typeof seedsOption?.value === "string" ? seedsOption.value : void 0;
 
-				body = sealedHandler(
-					deck,
-					setOption.value,
-					stringToSeeds(seedsOption.value)
-				);
+				body = sealedHandler(deck, set ?? "", stringToSeeds(seeds ?? ""));
 				break;
 			}
 			case "tribal":
@@ -144,6 +162,32 @@ export default function deckCheckHandler(
 					type: InteractionCallbackType.MODAL
 					/* eslint-enable @typescript-eslint/naming-convention */
 				};
+			case "pdc": {
+				const commanderOption = subcommandOption.options?.find(
+					({ name, type }) =>
+						name === "commander" && type === ApplicationCommandOptionType.STRING
+				);
+				const commander =
+					typeof commanderOption?.value === "string" ?
+						commanderOption.value
+					:	void 0;
+
+				const partnerOption = subcommandOption.options?.find(
+					({ name, type }) =>
+						name === "partner" && type === ApplicationCommandOptionType.STRING
+				);
+				const partner =
+					typeof partnerOption?.value === "string" ?
+						partnerOption.value
+					:	void 0;
+
+				return checkPauperDuelCommanderDeckHandler(
+					data,
+					commander,
+					partner,
+					""
+				);
+			}
 			case "sealed": {
 				const setOption = subcommandOption.options?.find(
 					({ name, type }) =>

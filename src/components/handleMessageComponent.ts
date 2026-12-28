@@ -15,6 +15,12 @@ import leaderboardPreviousNextHandler from "./handlers/leaderboardPreviousNextHa
 const isComponent = (id: string): id is Component =>
 	Object.values<string>(Component).includes(id);
 
+const assertNever = (value: never): never => {
+	throw new Error(
+		`Unexpected value \`${JSON.stringify(value)}\` of message component custom ID.`
+	);
+};
+
 /**
  * Handle a Discord message component interaction.
  * @param context - The Hono context.
@@ -49,6 +55,6 @@ export default function handleMessageComponent(
 		case Component.LEADERBOARD_REFRESH:
 			return leaderboardPreviousNextHandler(context, data, 0);
 		default:
-			return data.data.custom_id;
+			return assertNever(data.data.custom_id);
 	}
 }

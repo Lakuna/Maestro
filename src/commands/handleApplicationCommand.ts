@@ -8,6 +8,7 @@ import type { DeepReadonly } from "../utility/DeepReadonly.js";
 import addBalanceDefinition from "./definitions/addBalanceDefinition.js";
 import balanceDefinition from "./definitions/balanceDefinition.js";
 import checkClassicMagicDeckDefinition from "./definitions/checkClassicMagicDeckDefinition.js";
+import checkPauperDuelCommanderDeckDefinition from "./definitions/checkPauperDuelCommanderDeckDefinition.js";
 import checkSealedDeckDefinition from "./definitions/checkSealedDeckDefinition.js";
 import checkTribalWarsDeckDefinition from "./definitions/checkTribalWarsDeckDefinition.js";
 import deckCheckDefinition from "./definitions/deckCheckDefinition.js";
@@ -23,6 +24,7 @@ import timerDefinition from "./definitions/timerDefinition.js";
 import addBalanceHandler from "./handlers/addBalanceHandler.js";
 import balanceHandler from "./handlers/balanceHandler.js";
 import checkClassicMagicDeckHandler from "./handlers/checkClassicMagicDeckHandler.js";
+import checkPauperDuelCommanderDeckHandler from "./handlers/checkPauperDuelCommanderDeckHandler.js";
 import checkSealedDeckHandler from "./handlers/checkSealedDeckHandler.js";
 import checkTribalWarsDeckHandler from "./handlers/checkTribalWarsDeckHandler.js";
 import deckCheckHandler from "./handlers/deckCheckHandler.js";
@@ -55,6 +57,8 @@ export default function handleApplicationCommand(
 			return balanceHandler(context, data);
 		case checkClassicMagicDeckDefinition.name:
 			return checkClassicMagicDeckHandler(context, data);
+		case checkPauperDuelCommanderDeckDefinition.name:
+			return checkPauperDuelCommanderDeckHandler(data);
 		case checkSealedDeckDefinition.name:
 			return checkSealedDeckHandler(data);
 		case checkTribalWarsDeckDefinition.name:

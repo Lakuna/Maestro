@@ -1,5 +1,9 @@
 import Location from "./Location.js";
 
+const assertNever = (value: never): never => {
+	throw new Error(`Unexpected value \`${JSON.stringify(value)}\` of location.`);
+};
+
 /**
  * Get the name of a location.
  * @param location - The location.
@@ -43,6 +47,6 @@ export default function locationName(location: Location): string {
 		case Location.TOKYO:
 			return "Tokyo";
 		default:
-			return location;
+			return assertNever(location);
 	}
 }

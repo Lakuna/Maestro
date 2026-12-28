@@ -3,6 +3,7 @@ import "dotenv/config";
 import addBalanceDefinition from "./commands/definitions/addBalanceDefinition.js";
 import balanceDefinition from "./commands/definitions/balanceDefinition.js";
 import checkClassicMagicDeckDefinition from "./commands/definitions/checkClassicMagicDeckDefinition.js";
+import checkPauperDuelCommanderDeckDefinition from "./commands/definitions/checkPauperDuelCommanderDeckDefinition.js";
 import checkSealedDeckDefinition from "./commands/definitions/checkSealedDeckDefinition.js";
 import checkTribalWarsDeckDefinition from "./commands/definitions/checkTribalWarsDeckDefinition.js";
 import deckCheckDefinition from "./commands/definitions/deckCheckDefinition.js";
@@ -27,6 +28,7 @@ const definitions = [
 	addBalanceDefinition,
 	balanceDefinition,
 	checkClassicMagicDeckDefinition,
+	checkPauperDuelCommanderDeckDefinition,
 	checkSealedDeckDefinition,
 	checkTribalWarsDeckDefinition,
 	deckCheckDefinition,
