@@ -75,8 +75,10 @@ export default async function informDeck<T extends infer_<typeof simpleDeck>>(
 			// Add data where missing.
 			card.collectorNumber ??= data.collector_number;
 			card.foil ??= false;
+			card.legalities ??= data.legalities;
 			card.name ??= data.name;
 			card.set ??= data.set;
+			card.text ??= data.oracle_text ?? void 0;
 			card.typeLine ??= data.type_line ?? void 0;
 		}
 	}

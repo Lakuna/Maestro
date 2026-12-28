@@ -21,8 +21,12 @@ export default function simplifyDeck(
 			(out.boards[cards.boardType] ??= []).push({
 				card: {
 					collectorNumber: cards.card.cn,
+					foil: cards.card.foil,
+					legalities: cards.card.legalities,
 					name: cards.card.name,
-					set: cards.card.set
+					set: cards.card.set,
+					text: cards.card.oracle_text ?? void 0,
+					typeLine: cards.card.type_line ?? void 0
 				},
 				count: cards.quantity
 			});

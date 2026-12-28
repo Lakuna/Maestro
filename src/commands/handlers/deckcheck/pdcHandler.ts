@@ -6,6 +6,7 @@ import type simpleDeck from "../../../mtg/simpleDeck.js";
 import type { DeepReadonly } from "../../../utility/DeepReadonly.js";
 
 import MessageFlag from "../../../discord/resources/message/MessageFlag.js";
+import parseTypeLine from "../../../mtg/parseTypeLine.js";
 import Locale from "../../../mtg/pdc/Locale.js";
 import validateDeck from "../../../mtg/pdc/validateDeck.js";
 import stringifyDeck from "../../../mtg/stringifyDeck.js";
@@ -53,16 +54,54 @@ export default async function pdcHandler(
 		errors.push("Commanders may not partner with themselves.");
 	}
 
-	/* eslint-disable no-warning-comments */
-	// TODO: Check for partner validity (either commander and partner both must have partner or commander must have choose a background and partner must be a background).
-	// TODO: Check for card legality in vintage?
-	/* eslint-enable no-warning-comments */
+	const { mainboard } = deck.boards;
+	if (!mainboard) {
+		throw new Error("Deck is missing a mainboard.");
+	}
+
+	if (partner) {
+		const commanderCard = mainboard.find(
+			(cards) => cards.card.name === commander
+		)?.card;
+		if (!commanderCard) {
+			throw new Error("Failed to locate commander in decklist.");
+		}
+
+		const partnerCard = mainboard.find(
+			(cards) => cards.card.name === partner
+		)?.card;
+		if (!partnerCard) {
+			throw new Error("Failed to locate partner commander in decklist.");
+		}
+
+		if (
+			(!(commanderCard.text?.includes("Partner") ?? false) ||
+				!(partnerCard.text?.includes("Partner") ?? false)) &&
+			(!(commanderCard.text?.includes("Choose a Background") ?? false) ||
+				!parseTypeLine(partnerCard.typeLine ?? "")[2].includes("Background"))
+		) {
+			errors.push(
+				"If a partner is specified, either the commander and partner must both have partner or the commander must have choose a background and the partner must be a background."
+			);
+		}
+	}
+
+	for (const cards of mainboard) {
+		if (
+			cards.card.legalities?.["vintage"] !== "legal" &&
+			cards.card.legalities?.["vintage"] !== "restricted"
+		) {
+			errors.push(
+				`${cards.card.name ?? "`undefined`"} is not legal in Vintage.`
+			);
+		}
+	}
 
 	// Remove the commander and partner from the decklist for the PDC validator.
 	const prunedDeck = {
 		...deck,
 		boards: {
-			mainboard: deck.boards["mainboard"]?.filter(
+			mainboard: mainboard.filter(
 				(cards) => cards.card.name !== commander && cards.card.name !== partner
 			)
 		}
