@@ -140,11 +140,25 @@ export default async function pdcHandler(
 		};
 	}
 
+	if (warnings.length) {
+		return {
+			embeds: [
+				{
+					color: 0xffff00,
+					description: `${deckNameStr} is probably a legal Pauper Duel Commander deck.\n${makeMarkdownList(warnings)}`,
+					fields,
+					title: "Legal Deck"
+				}
+			],
+			flags: MessageFlag.EPHEMERAL
+		};
+	}
+
 	return {
 		embeds: [
 			{
 				color: 0x00ff00,
-				description: `${deckNameStr} is a legal Pauper Duel Commander deck.${warnings.length ? `\n\nWarnings:\n${makeMarkdownList(warnings)}` : ""}`,
+				description: `${deckNameStr} is a legal Pauper Duel Commander deck.`,
 				fields,
 				title: "Legal Deck"
 			}
