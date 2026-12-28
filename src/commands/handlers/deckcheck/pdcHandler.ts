@@ -147,7 +147,7 @@ export default async function pdcHandler(
 					color: 0xffff00,
 					description: `${deckNameStr} is probably a legal Pauper Duel Commander deck.\n${makeMarkdownList(warnings)}`,
 					fields,
-					title: "Legal Deck"
+					title: "Probably Legal Deck"
 				}
 			],
 			flags: MessageFlag.EPHEMERAL
