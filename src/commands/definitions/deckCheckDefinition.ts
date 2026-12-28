@@ -64,6 +64,31 @@ const deckCheckDefinition = {
 				}
 			],
 			type: ApplicationCommandOptionType.SUB_COMMAND
+		},
+		{
+			description: "Check a deck for Pauper Duel Commander.",
+			name: "pdc",
+			options: [
+				{
+					description: "The link to the deck on Moxfield.",
+					name: "url",
+					required: false,
+					type: ApplicationCommandOptionType.STRING
+				},
+				{
+					description: "The name of the commander of the deck.",
+					name: "commander",
+					required: false,
+					type: ApplicationCommandOptionType.STRING
+				},
+				{
+					description: "The name of the partner commander of the deck.",
+					name: "partner",
+					required: false,
+					type: ApplicationCommandOptionType.STRING
+				}
+			],
+			type: ApplicationCommandOptionType.SUB_COMMAND
 		}
 	]
 	/* eslint-enable @typescript-eslint/naming-convention */

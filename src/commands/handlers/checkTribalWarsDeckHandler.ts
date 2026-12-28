@@ -9,7 +9,7 @@ import editOriginalInteractionResponse from "../../discord/interactions/receivin
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
 import MessageFlag from "../../discord/resources/message/MessageFlag.js";
 import informDeck from "../../mtg/informDeck.js";
-import parseDeckList from "../../mtg/parseDeckList.js";
+import parseDecklist from "../../mtg/parseDecklist.js";
 import getMessageContent from "../../utility/getMessageContent.js";
 import responseForError from "../../utility/responseForError.js";
 import waitUntil from "../../utility/waitUntil.js";
@@ -23,7 +23,7 @@ const checkTribalWarsDeckHandlerDeferred = async (
 			data.application_id,
 			data.token,
 			await tribalHandler(
-				await informDeck(parseDeckList(getMessageContent(data.data)))
+				await informDeck(parseDecklist(getMessageContent(data.data)))
 			)
 		);
 	} catch (e) {

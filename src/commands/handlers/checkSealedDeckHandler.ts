@@ -63,8 +63,8 @@ export default function checkSealedDeckHandler(
 						value: decklist ?? getMessageContent(data.data)
 					},
 					description:
-						"The deck list in Moxfield, Arena, MTGO, or plain text format.",
-					label: "Deck List",
+						"The decklist in Moxfield, Arena, MTGO, or plain text format.",
+					label: "Decklist",
 					type: ComponentType.LABEL
 				}
 			],

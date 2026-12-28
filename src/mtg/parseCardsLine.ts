@@ -3,7 +3,7 @@ import type { infer as infer_ } from "zod";
 import type simpleCards from "./simpleCards.js";
 
 /**
- * Parse a simplified representation of a set of cards from a line of a deck list.
+ * Parse a simplified representation of a set of cards from a line of a decklist.
  * @internal
  */
 export default function parseCardsLine(

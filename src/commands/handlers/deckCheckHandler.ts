@@ -133,8 +133,8 @@ export default function deckCheckHandler(
 									type: ComponentType.TEXT_INPUT
 								},
 								description:
-									"The deck list in Moxfield, Arena, MTGO, or plain text format.",
-								label: "Deck List",
+									"The decklist in Moxfield, Arena, MTGO, or plain text format.",
+								label: "Decklist",
 								type: ComponentType.LABEL
 							}
 						],
@@ -173,8 +173,8 @@ export default function deckCheckHandler(
 									type: ComponentType.TEXT_INPUT
 								},
 								description:
-									"The deck list in Moxfield, Arena, MTGO, or plain text format.",
-								label: "Deck List",
+									"The decklist in Moxfield, Arena, MTGO, or plain text format.",
+								label: "Decklist",
 								type: ComponentType.LABEL
 							}
 						],

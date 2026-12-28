@@ -5,10 +5,10 @@ import type simpleDeck from "./simpleDeck.js";
 import parseCardsLine from "./parseCardsLine.js";
 
 /**
- * Parse a simplified representation of a deck from a deck list.
+ * Parse a simplified representation of a deck from a decklist.
  * @internal
  */
-export default function parseDeckList(
+export default function parseDecklist(
 	message: string
 ): infer_<typeof simpleDeck> {
 	const lines = message.split("\n");

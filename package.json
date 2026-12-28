@@ -14,10 +14,10 @@
 	"dependencies": {
 		"@lakuna/umath": "^5.0.1",
 		"@neondatabase/serverless": "^1.2.2",
-		"@vercel/functions": "^4.0.3",
+		"@vercel/functions": "^4.0.8",
 		"dotenv": "^18.0.10",
 		"drizzle-orm": "^1.0.0-rc.6",
-		"hono": "^5.0.3",
+		"hono": "^5.0.6",
 		"pure-rand": "^8.4.2",
 		"tweetnacl": "^1.0.3",
 		"zod": "^4.6.7"
@@ -34,7 +34,7 @@
 		"eslint-plugin-tsdoc": "^0.5.4",
 		"prettier": "^3.10.3",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.76.0"
+		"typescript-eslint": "^8.78.0"
 	},
 	"funding": {
 		"type": "individual",

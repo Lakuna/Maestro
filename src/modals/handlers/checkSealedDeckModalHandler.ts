@@ -11,7 +11,7 @@ import editOriginalInteractionResponse from "../../discord/interactions/receivin
 import InteractionCallbackType from "../../discord/interactions/receivingAndResponding/InteractionCallbackType.js";
 import MessageFlag from "../../discord/resources/message/MessageFlag.js";
 import informDeck from "../../mtg/informDeck.js";
-import parseDeckList from "../../mtg/parseDeckList.js";
+import parseDecklist from "../../mtg/parseDecklist.js";
 import findComponent from "../../utility/findComponent.js";
 import responseForError from "../../utility/responseForError.js";
 import stringToSeeds from "../../utility/stringToSeeds.js";
@@ -56,7 +56,7 @@ const checkSealedDeckModalHandlerDeferred = async (
 			data.application_id,
 			data.token,
 			sealedHandler(
-				await informDeck(parseDeckList(decklistComponent.value)),
+				await informDeck(parseDecklist(decklistComponent.value)),
 				setComponent.value,
 				stringToSeeds(seedsComponent.value)
 			)
