@@ -61,7 +61,7 @@ export default function checkPauperDuelCommanderDeckHandler(
 						value: decklist ?? getMessageContent(data.data)
 					},
 					description:
-						"The decklist in Moxfield, Arena, MTGO, or plain text format. The commander and partner commander may or may not be included.",
+						"The decklist in Moxfield, Arena, MTGO, or plain text format.",
 					label: "Decklist",
 					type: ComponentType.LABEL
 				}
